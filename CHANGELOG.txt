@@ -1,5 +1,12 @@
 # XPY keystone X1.1 changelog
 
+## English translation
+
+- The whole module is now in English: the WebUI (home, tools, apps, cloud, settings, dialogs, toasts), the install and runtime scripts, the module description and the bundled notices.
+- The text embedded in the compiled binaries (keymint, inject, xpy_http, the Zygisk payload) is unchanged, so a few low-level log lines from those binaries can still appear in Chinese.
+- Every file hash in the package was regenerated (`*.sha256`, `binconfig.sha256`), so the installer's integrity check passes.
+- Package SHA-256: `da366ce99206548df476648ad11c0ce0f6e3460fe819e32b3862ff8a8d9f104b`.
+
 - **Interface and themes**
   - The default accent colour is green again.
   - Monet colour extraction is off by default and can be turned on manually in Settings.
@@ -34,7 +41,7 @@
   - Version: `X1.1`.
   - versionCode: `10013`.
   - File name: `XPY Keystone X1.1.zip`.
-  - SHA-256: `821e954c7e2ae4de5a66a0a0e06e65b9a6b388d6c4c6e8bd1a2d541e670deda0`.
+  - SHA-256: `da366ce99206548df476648ad11c0ce0f6e3460fe819e32b3862ff8a8d9f104b`.
 
 ## X1.1 fixes
 

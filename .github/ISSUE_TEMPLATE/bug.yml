@@ -1,61 +1,61 @@
-name: XPY Keystone 问题反馈
+name: XPY Keystone issue report
 
-description: 按环境、现象、复现、验证结果提交问题
+description: Report a problem with the environment, symptoms, reproduction steps and results
 labels: []
 body:
   - type: markdown
     attributes:
       value: |
-        提交前请先阅读用户手册与故障排查索引，并搜索已有 Issue。
-        请勿上传 Keybox、私钥、访问令牌、账号或设备序列号。
+        Before submitting, please read the user manual and the troubleshooting index, and search existing issues.
+        Do not upload Keybox files, private keys, access tokens, accounts or device serial numbers.
   - type: input
     id: module-version
     attributes:
-      label: 模块版本
-      placeholder: 例如 beta-v9.14
+      label: Module version
+      placeholder: for example beta-v9.14
     validations:
       required: true
   - type: input
     id: device-android
     attributes:
-      label: 设备型号与 Android 版本
+      label: Device model and Android version
     validations:
       required: true
   - type: input
     id: rom-root
     attributes:
-      label: ROM 与 Root 方案/版本
+      label: ROM and root solution/version
       placeholder: KernelSU / Magisk / APatch
     validations:
       required: true
   - type: input
     id: app-version
     attributes:
-      label: 相关应用名称、版本与安装来源（无关时可留空）
+      label: Related app name, version and install source (leave blank if not relevant)
   - type: textarea
     id: problem
     attributes:
-      label: 现象与完整报错
-      description: 请说明发生时间、影响单个还是多个应用，以及预期与实际结果。
+      label: Symptoms and the full error
+      description: Say when it happened, whether one app or several are affected, and the expected and actual results.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: 复现步骤
+      label: Steps to reproduce
       placeholder: |
-        1. 操作前状态
-        2. 执行的操作
-        3. 出现的结果
+        1. State before the action
+        2. What you did
+        3. What happened
     validations:
       required: true
   - type: textarea
     id: checks
     attributes:
-      label: 已做检查及每一步结果
-      description: 一次写一项操作和结果；如有回滚，请说明。
+      label: Checks already made and the result of each
+      description: Give one action and its result per line; mention any rollback.
   - type: textarea
     id: diagnostics
     attributes:
-      label: 脱敏截图或诊断信息
-      description: 上传前确认已移除账号、令牌、私钥和设备序列号。
+      label: Redacted screenshots or diagnostics
+      description: Confirm accounts, tokens, private keys and device serial numbers have been removed before uploading.

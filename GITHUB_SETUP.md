@@ -1,30 +1,30 @@
-# GitHub 项目设置与平台分工
+# GitHub project setup and platform roles
 
-## 仓库职责
+## Repository roles
 
-- GitHub 仓库 `YDYBXPY-x/xpy-keystone`：项目主站、主分支、文档源、GitHub Pages、Issues 和主 Release。
-- Gitee 仓库 `ydybxpy/xpy-keystone`：GitHub 内容镜像、国内下载 Release 和模块内更新链路。
-- 更新策略：模块内 `update.json` 保持 Gitee `zipUrl` 与 `changelog`。日常设备更新优先使用 Gitee。
+- GitHub repository `YDYBXPY-x/xpy-keystone`: project home, main branch, documentation source, GitHub Pages, issues and main releases.
+- Gitee repository `ydybxpy/xpy-keystone`: mirror of the GitHub content, download releases for mainland China, and the in-module update path.
+- Update policy: the module's `update.json` keeps the Gitee `zipUrl` and `changelog`. Everyday device updates use Gitee first.
 
-## 首次设置
+## First-time setup
 
-1. GitHub 仓库默认分支使用 `master`。
-2. 在 Settings → Pages → Build and deployment 中将 Source 设为 **GitHub Actions**。
-3. 在 Settings → Secrets and variables → Actions 中设置 `GITEE_TOKEN`。
-4. 在 Actions → General 中允许工作流写入 Release 所需内容，并遵循工作流声明的最小 `contents: write` 权限。
-5. 运行 `Deploy documentation to GitHub Pages`，确认首页及专题页面可访问。
+1. The GitHub repository uses `master` as its default branch.
+2. Under Settings → Pages → Build and deployment, set Source to **GitHub Actions**.
+3. Under Settings → Secrets and variables → Actions, set `GITEE_TOKEN`.
+4. Under Actions → General, allow workflows to write what a release needs, and keep to the minimal `contents: write` permission the workflow declares.
+5. Run `Deploy documentation to GitHub Pages` and confirm the home page and topic pages are reachable.
 
-## 日常同步
+## Day-to-day sync
 
-1. 先在 GitHub 主站提交文档或项目主页变更。
-2. 确认 GitHub Actions 构建通过。
-3. 将同一提交同步到 Gitee 镜像。
-4. 新版本发布时先发 GitHub Release，再同步相同 ZIP、说明和 SHA-256 到 Gitee。
-5. 每次同步后比较两边目标分支提交和 Release 附件哈希。
+1. Commit documentation or home-page changes to GitHub first.
+2. Confirm the GitHub Actions build passes.
+3. Sync the same commit to the Gitee mirror.
+4. For a new version, publish the GitHub release first, then sync the same ZIP, notes and SHA-256 to Gitee.
+5. After each sync, compare the target branch commits and the release asset hashes on both sides.
 
-## 变更注意事项
+## Change notes
 
-- 保持 `update.json` 的 Gitee 地址不变，除非维护者另行明确决定调整。
-- 不把 `node_modules/`、VitePress 构建输出或 SSH 私钥提交到仓库。
-- 不在 README、Issue、Release 说明或 workflow 日志里写入访问令牌。
-- Issue 优先在 GitHub 管理；Gitee 保留国内访问备用入口。
+- Keep the Gitee addresses in `update.json` unchanged unless the maintainers explicitly decide otherwise.
+- Never commit `node_modules/`, VitePress build output or SSH private keys to the repository.
+- Never write access tokens into the README, issues, release notes or workflow logs.
+- Manage issues on GitHub first; Gitee keeps a backup entry point for access from mainland China.

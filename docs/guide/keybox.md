@@ -1,74 +1,74 @@
-# 证书与 Keybox
+# Certificates and Keybox
 
-Keybox 包含用于设备证明的私钥和证书链。使用本页时遵循三个原则：**先读取状态、通过 WebUI 执行变更、每次变更后确认结果**。
+A Keybox holds the private key and certificate chain used for device attestation. Follow three rules on this page: **read the status first, make changes through the WebUI, and confirm the result after every change**.
 
-## 页面职责
+## What the page does
 
-WebUI 的证书/Keybox 页面用于查看当前状态，并执行当前版本支持的同步、切换、回滚或有效性检查。不同版本的按钮和字段名称可能不同，请以设备当前界面为准。
+The WebUI's certificate / Keybox page shows the current state and runs whichever sync, switch, rollback or validity check the installed version supports. Button and field names differ between versions, so follow the interface on your device.
 
-## 检查当前状态
+## Checking the current state
 
-1. 打开 WebUI 的证书或 Keybox 页面。
-2. 记录当前状态、证书来源、数量、有效期和最近同步结果（页面提供哪些字段就记录哪些字段）。
-3. 若状态为成功且未过期，先不要重复同步或更换证书。
-4. 若状态失败、过期或缺少证书，记下完整提示和发生时间，再决定是否进行同步。
+1. Open the certificate or Keybox page in the WebUI.
+2. Note the current status, the certificate source, the count, the expiry date and the last sync result (record whichever fields the page offers).
+3. If the status is successful and nothing has expired, do not sync again or swap certificates straight away.
+4. If the status is failed or expired, or certificates are missing, note the full message and when it appeared, then decide whether to sync.
 
-## 手动同步
+## Manual sync
 
-1. 确认设备网络可访问模块配置的同步服务。
-2. 在 WebUI 中使用当前版本提供的同步操作。
-3. 等待界面显示同步结束；不要因进度暂时不变而连续重复触发。
-4. 返回状态页确认同步结果、当前证书状态与有效期。
-5. 失败时保存错误文字和诊断信息，保留原有有效文件；避免手工覆盖活动文件。
+1. Confirm the device network can reach the sync service the module is configured for.
+2. Use the sync action the current version offers in the WebUI.
+3. Wait until the interface shows the sync has finished; do not trigger it repeatedly just because progress has paused.
+4. Go back to the status page and confirm the sync result, the current certificate status and its expiry.
+5. On failure, save the error text and diagnostics and keep the existing valid files; do not overwrite the live files by hand.
 
-同步前后的校验项目以当前模块版本实现为准。若页面显示证书链与私钥不匹配、解析失败或其他错误，应保留原状态并按错误文本反馈。
+Exactly what gets checked before and after a sync depends on the installed version. If the page reports a chain/private-key mismatch, a parse failure or another error, keep the original state and report it with the error text.
 
-## 切换与回滚
+## Switching and rolling back
 
-- 变更前记录当前证书版本/状态，并确认已有备份。
-- 使用 WebUI 当前版本提供的切换或回滚入口。
-- 一次只执行一个变更，完成后重新检查状态和有效期。
-- 回滚后确认预期证书已恢复，再测试目标应用。
-- 若回滚失败，停止连续尝试并导出诊断；不要直接手改活动 Keybox 文件。
+- Before a change, note the current certificate version and status, and confirm you have a backup.
+- Use the switch or rollback entry the current WebUI version offers.
+- Make one change at a time and re-check the status and expiry afterwards.
+- After a rollback, confirm the expected certificate is back, then test the target app.
+- If a rollback fails, stop retrying and export diagnostics; do not edit the live Keybox file by hand.
 
-## 常见存储位置
+## Common storage locations
 
-以下是已知常见路径，实际设备可能因模块版本或配置不同而变化：
+These are known common paths; the actual device may differ with the module version or configuration:
 
-| 用途 | 常见路径 |
+| Purpose | Common path |
 | --- | --- |
-| OMK 当前使用的 Keybox | `/data/misc/keystore/omk/keybox.xml` |
-| 模块历史证书池 | `/data/adb/xpy_keybox/store/` |
-| 同步回滚副本 | `/data/adb/xpy_keybox/keybox.bak.xml` |
+| Keybox currently used by OMK | `/data/misc/keystore/omk/keybox.xml` |
+| Module certificate history pool | `/data/adb/xpy_keybox/store/` |
+| Sync rollback copy | `/data/adb/xpy_keybox/keybox.bak.xml` |
 
-这些路径用于说明和排查；一般操作优先使用 WebUI，不要直接写入活动文件。
+These paths are for explanation and troubleshooting. In normal use, prefer the WebUI and do not write to the live files directly.
 
-## 安全与备份
+## Safety and backups
 
-Keybox 含私钥，完整文件属于敏感凭据：
+A Keybox contains a private key, and the complete file is a sensitive credential:
 
-- 只保存在受控的本机私有位置。
-- 不上传到公开 Issue、群聊、网盘或诊断附件。
-- 反馈时只提供脱敏状态、错误文本和必要日志。
+- Keep it only in a controlled, private location on your own device.
+- Never upload it to public issues, group chats, cloud storage or diagnostics attachments.
+- When reporting, share only redacted status, error text and the necessary logs.
 
-## 同步失败的排查顺序
+## Order for troubleshooting a failed sync
 
-1. 确认 WebUI 云端状态与设备网络；模块 ZIP 的 Gitee 下载链路和证书同步 API 是不同链路。
-2. 检查模块版本、KeyMint/Keystore2 相关状态和当前证书信息。
-3. 记录同步开始/结束时间、错误全文、页面状态和是否首次同步。
-4. 如果界面仍显示任务进行中，等待当前任务明确结束，不要连续重复触发。
-5. 若显示失败，保留现有文件并导出脱敏诊断；不要手动覆盖活动 Keybox。
-6. 若页面显示成功但状态没有变化，确认查看的是当前使用项而非历史项，刷新后记录结果。
-7. 仍异常时查看[故障排查总流程](../troubleshooting/)或[认证、KeyMint 与 SOTER 专题](../troubleshooting/integrity-and-soter)。
+1. Check the WebUI cloud status and the device network; the Gitee download path for the module ZIP and the certificate sync API are different paths.
+2. Check the module version, the KeyMint/Keystore2 states and the current certificate details.
+3. Record when the sync started and ended, the full error, the page status, and whether this was the first sync.
+4. If the interface still shows a task in progress, wait for it to finish clearly instead of triggering it again.
+5. If it reports failure, keep the existing files and export redacted diagnostics; do not overwrite the live Keybox by hand.
+6. If the page reports success but the status has not changed, confirm you are looking at the active entry rather than a history entry, then refresh and record the result.
+7. If it is still abnormal, see the [troubleshooting overview](../troubleshooting/) or the [attestation, KeyMint and SOTER topic](../troubleshooting/integrity-and-soter).
 
-## 常见状态说明
+## Common states explained
 
-- **有历史条目但当前没有有效项**：历史记录表示曾保存过版本，不代表当前已经应用。
-- **同步按钮执行后仍显示旧状态**：记录当前项、历史项和最近同步结果，不要反复切换；必要时提供页面截图。
-- **证书有效期与测试结果不一致**：有效期只是证书信息之一，不等于测试应用或服务端必然接受。
-- **出现链解析或私钥匹配错误**：保留原状态，停止重复写入并提交完整错误文字与时间。
-- **回滚入口不可用或回滚失败**：先确认当前 WebUI 版本是否提供该功能及是否存在可用回滚副本；保存诊断，不手工替换活动文件。
+- **History entries exist but there is no valid current entry**: history means versions were saved before; it does not mean one is applied now.
+- **The status still shows the old value after a sync**: record the current entry, the history entries and the last sync result; do not keep switching back and forth. Attach a screenshot if needed.
+- **Certificate expiry does not match the test result**: expiry is only one certificate property, and it does not mean a test app or a server will necessarily accept it.
+- **A chain parse or private-key match error appears**: keep the original state, stop writing repeatedly, and submit the full error text with the time.
+- **The rollback entry is unavailable or the rollback fails**: first confirm whether the current WebUI version offers that feature and whether a rollback copy exists; save diagnostics and do not replace the live files by hand.
 
-## 同步完成后的验证
+## Verifying after a sync
 
-记录同步结果后，重新打开证书页面核对当前项和有效期；若目标应用受影响，再按应用专题复测。不要只凭“下载完成”或进度条结束就判断证书已经生效。
+Once you have recorded the sync result, reopen the certificate page and check the current entry and its expiry; if the target app is affected, re-test following the app topic. Do not conclude that a certificate has taken effect just because a download finished or a progress bar completed.

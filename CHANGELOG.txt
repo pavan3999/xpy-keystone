@@ -1,52 +1,52 @@
-# XPY keystone X1.1 更新日志
+# XPY keystone X1.1 changelog
 
-- **界面与主题**
-  - 默认强调色恢复为绿色。
-  - Monet 取色默认关闭，可在设置中手动开启。
-  - 浅色模式恢复主题色混合渐变背景、白色卡片和旧版浅色层级。
-  - 深色与 AMOLED 主题保持原有风格。
-  - 二级页面标题向上滚动时自动缩小并显示毛玻璃效果，返回按钮固定在标题栏中，不随正文滚动或标题缩放移动。
-  - 应用页面右上角菜单和单应用操作菜单统一增加底部间距，避免最后内容被导航栏遮挡。
-  - 未绑定状态中的 QQ 群号和“关于”页面使用同一个 QQ 跳转入口，点击后直接打开 QQ。
+- **Interface and themes**
+  - The default accent colour is green again.
+  - Monet colour extraction is off by default and can be turned on manually in Settings.
+  - Light mode brings back the accent-tinted gradient background, white cards and the older light-mode depth hierarchy.
+  - Dark and AMOLED themes keep their existing look.
+  - Sub-page titles now shrink and gain a frosted-glass effect as you scroll up; the back button stays fixed in the title bar and does not move when the body scrolls or the title scales.
+  - The top-right menu on the Apps page and the single-app action menu both get extra bottom spacing so their last item is not hidden behind the navigation bar.
+  - The QQ group number in the unbound state and the About page now use the same QQ jump entry, which opens QQ directly.
 
-- **初始化**
-  - 初始化按顺序执行云端证书同步、安全补丁设置、Google 与 Vending 机型伪装、推荐应用设置和 GMS 缓存清理。
-  - 五个步骤分别显示进度和失败状态。
-  - 全部完成后显示“立即重启”，完整重启后进入正常工作页面。
+- **Initialisation**
+  - Initialisation runs in order: cloud certificate sync, security patch setup, Google and Vending device spoofing, recommended apps, then GMS cache cleanup.
+  - Each of the five steps shows its own progress and failure state.
+  - When all five finish, "Reboot now" appears; after a full reboot the normal working page opens.
 
-- **Keybox 与证书**
-  - Keybox 页面增加当前密钥厂商显示，读取叶证书 Subject 中的组织信息。
-  - 首页首次打开直接加载证书状态、证书有效期和云端信息。
-  - 证书导入统一经过 KeyMint 校验和有效状态回读。
-  - 导入失败、超时、证书链不匹配或回读失败时保留原证书。
-  - 回滚操作也经过 KeyMint 验证，成功后请求重新加载。
-  - StrongBox 开关保留，修改设置后使用完整设备重启。
+- **Keybox and certificates**
+  - The Keybox page now shows the current key vendor, read from the organisation field of the leaf certificate's Subject.
+  - The home page loads certificate status, expiry and cloud information directly on first open.
+  - Certificate imports all go through KeyMint validation and a valid-state read-back.
+  - The original certificate is kept when an import fails, times out, has a mismatched chain or fails the read-back.
+  - Rollbacks are also verified by KeyMint, and a reload is requested after success.
+  - The StrongBox switch stays; changing it needs a full device reboot.
 
-- **同步与 SOTER**
-  - 初始化、手动同步和自动同步使用统一同步任务入口，增加并发保护。
-  - 批量分配和批量恢复 SOTER 身份增加进度条，并在完成后回读验证。
-  - 连接状态使用统一的近期网络探测记录，只有响应包含有效版本、SHA-256 和签名时才显示“已连接云端”。
-  - 修复 KSU 模块列表和 WebUI 连接状态不一致的问题。
+- **Sync and SOTER**
+  - Initialisation, manual sync and auto-sync all use one sync task entry point with concurrency protection.
+  - Bulk SOTER identity assignment and bulk restore now show a progress bar and read back to verify when done.
+  - Connection status uses one shared record of recent network probes; "Cloud connected" appears only when the response carries a valid version, SHA-256 and signature.
+  - Fixed a mismatch between the KSU module list and the WebUI connection status.
 
-- **备份与模块信息**
-  - 卸载模块时保留用户备份和内部恢复备份。
-  - 模块名称：`XPY keystone`。
-  - 版本：`X1.1`。
-  - versionCode：`10013`。
-  - 文件名：`XPY Keystone X1.1.zip`。
-  - SHA-256：`821e954c7e2ae4de5a66a0a0e06e65b9a6b388d6c4c6e8bd1a2d541e670deda0`。
+- **Backup and module information**
+  - Uninstalling the module keeps user backups and internal recovery backups.
+  - Module name: `XPY keystone`.
+  - Version: `X1.1`.
+  - versionCode: `10013`.
+  - File name: `XPY Keystone X1.1.zip`.
+  - SHA-256: `821e954c7e2ae4de5a66a0a0e06e65b9a6b388d6c4c6e8bd1a2d541e670deda0`.
 
-## X1.1 修复
+## X1.1 fixes
 
-- 修复服务端返回数字 version 时被误判为云端未连接的问题。
-- 兼容当前 CMK 290 KeyMint 返回的精确 `ok` 导入成功结果，同时继续执行 `valid=true` 回读。
-- 修复模块升级后重复执行首次初始化的问题；升级会保留设备已有初始化完成状态。
-- WebUI 首屏先读取最近网络状态，再后台刷新云端探测，减少等待时间。
+- Fixed the server returning a numeric version being misread as "cloud not connected".
+- Compatible with the exact `ok` import result returned by the current CMK 290 KeyMint, while still running the `valid=true` read-back.
+- Fixed the first initialisation running again after a module upgrade; upgrades now keep the device's existing initialised state.
+- The WebUI home page reads the last known network state first and refreshes the cloud probe in the background, cutting the wait.
 
-## 历史客户端改进
+## Earlier client improvements
 
-- **beta-v8.3**：优化首页并行加载、云端和应用页面按需加载、证书状态读取、网络探测和绑定状态刷新。
-- **beta-v8.7 至 beta-v8.9**：更新 OMK KeyMint、inject 和 Zygisk 组件，完善安装脚本、运行时文件和模块升级流程。
-- **beta-9.0 至 beta-9.2**：修复首页查询阻塞、初始化等待过长、证书和安全补丁字段不显示等问题，优化启动顺序和后台状态缓存。
-- **beta-9.3 至 beta-9.8**：完善作用域 JSON 分块导入、旧版格式兼容、应用菜单、底部导航、manifest、sidecar 和 `binconfig.sha256` 校验。
-- **beta-9.9 至 beta-9.12**：完善 RKP、SOTER、Keybox 和 TEE 状态读取，增加作用域备份恢复、应用配置恢复、失败回滚和权限恢复。
+- **beta-v8.3**: faster parallel loading on the home page, on-demand loading of the cloud and app pages, certificate status reads, network probing and binding-status refresh.
+- **beta-v8.7 to beta-v8.9**: updated the OMK KeyMint, inject and Zygisk components; refined the install script, runtime files and the module upgrade flow.
+- **beta-9.0 to beta-9.2**: fixed blocking home-page queries, long initialisation waits, and certificate and security-patch fields not showing; tuned startup order and background status caching.
+- **beta-9.3 to beta-9.8**: refined chunked import of the scope JSON, legacy format compatibility, the app menu, bottom navigation, the manifest, sidecar files and `binconfig.sha256` verification.
+- **beta-9.9 to beta-9.12**: refined RKP, SOTER, Keybox and TEE status reads, and added scope backup and restore, app configuration restore, rollback on failure and permission restoration.

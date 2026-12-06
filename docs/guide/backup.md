@@ -1,58 +1,58 @@
-# 备份与恢复
+# Backup and restore
 
-备份用于在配置调整或版本更新前保留可恢复状态。不同备份类型包含内容不同；完整备份可能含 Keybox 私钥、应用配置或 KeyMint 相关数据，必须按敏感凭据保护。
+Backups preserve a recoverable state before you change configuration or update the version. Different backup types contain different things; a full backup may hold the Keybox private key, app configuration or KeyMint-related data, and must be protected as a sensitive credential.
 
-## 什么时候备份
+## When to back up
 
-- 更新模块前。
-- 修改证书、应用作用域或身份绑定前。
-- 设备状态正常且希望建立恢复点时。
+- Before updating the module.
+- Before changing certificates, app scope or identity bindings.
+- Whenever the device is healthy and you want a restore point.
 
-备份应在设备状态稳定时创建，并记录时间、模块版本和备份用途。
+Create backups while the device state is stable, and note the time, the module version and what the backup is for.
 
-## 创建备份
+## Creating a backup
 
-1. 打开 WebUI 的备份功能。
-2. 查看界面列出的备份内容和保存位置。
-3. 确认设备有足够空间，选择需要的备份类型。
-4. 完成后记录备份时间、来源设备、模块版本和包含内容。
-5. 仅保存至受控的本机私有位置；不要附加到 Issue 或聊天中。
+1. Open the backup feature in the WebUI.
+2. Read what the interface says the backup contains and where it is saved.
+3. Confirm the device has enough space and choose the backup type you need.
+4. When it finishes, note the backup time, the source device, the module version and what it contains.
+5. Keep it only in a controlled, private location on your own device; never attach it to an issue or a chat.
 
-## 恢复前核对
+## Checks before restoring
 
-恢复会覆盖或替换部分当前状态。执行前逐项确认：
+A restore overwrites or replaces part of the current state. Confirm each of these first:
 
-1. 备份来自哪台设备、哪个时间点和哪个模块版本。
-2. 当前故障现象与诊断信息是否已保存。
-3. 要恢复的是配置、证书还是完整状态，恢复范围是否与问题相符。
-4. 当前状态是否也已另存，以便恢复操作失败时回退。
-5. 界面是否说明重启或其他后续步骤。
+1. Which device, point in time and module version the backup comes from.
+2. Whether the current symptoms and diagnostics have already been saved.
+3. Whether you are restoring configuration, certificates or the full state, and whether that scope matches the problem.
+4. Whether the current state has also been saved elsewhere, so you can fall back if the restore fails.
+5. Whether the interface mentions a reboot or other follow-up steps.
 
-## 恢复原则
+## Restore principles
 
-- 证书同步失败时，优先使用 WebUI 支持的证书回滚，不要恢复整份系统/密钥状态。
-- 不因单条状态提示删除 KeyMint 持久数据或清理 OMK 目录。
-- 一次恢复一个明确范围，完成后检查 WebUI 状态和目标应用。
-- 恢复失败时保留原文件和日志，停止重复覆盖，导出诊断后排查。
+- When a certificate sync fails, prefer the certificate rollback the WebUI supports rather than restoring the whole system/key state.
+- Never delete KeyMint persistent data or clean the OMK directory because of a single status message.
+- Restore one clearly defined scope at a time, then check the WebUI status and the target app.
+- If a restore fails, keep the original files and logs, stop overwriting repeatedly, export diagnostics and investigate.
 
-## 常见备份问题
+## Common backup problems
 
-### 看不到备份功能或备份选项
+### The backup feature or options are missing
 
-功能入口和支持的备份类型以当前模块版本的 WebUI 为准。先确认当前模块版本与页面是否加载完整；不要用其他版本截图推断缺失功能。若确实没有对应入口，记录版本和页面状态后反馈。
+The entry point and the supported backup types follow the WebUI of the installed version. First confirm the module version and that the page loaded fully; do not infer a missing feature from screenshots of another version. If the entry really is absent, note the version and page state and report it.
 
-### 备份失败、文件过小或找不到文件
+### The backup fails, the file is too small, or the file is missing
 
-记录 WebUI 提示、时间和目标保存位置；检查设备可用存储空间与文件管理器显示的路径。不要把未完成或无法识别的文件当作有效备份。若模块提供校验或备份列表，按界面确认完成状态；没有该功能时保留原文件并反馈，不手工重命名成有效备份。
+Note the WebUI message, the time and the target save location; check the device's free storage and the path the file manager shows. Do not treat an unfinished or unrecognisable file as a valid backup. If the module offers verification or a backup list, confirm completion there; if it does not, keep the original file and report it rather than renaming it into a "valid" backup.
 
-### 备份来自另一台设备或很早的版本
+### The backup comes from another device or a much older version
 
-恢复前确认备份设备、时间和模块版本。不同设备的密钥状态可能与设备绑定；跨设备恢复可能导致应用密钥或认证状态异常。未确认兼容性时，不要直接覆盖当前状态。
+Before restoring, confirm the source device, time and module version. Key state on different devices can be tied to that device; restoring across devices can leave app keys or attestation state broken. If compatibility is unconfirmed, do not overwrite the current state directly.
 
-### 恢复后 WebUI 或应用状态变化
+### The WebUI or app state changes after a restore
 
-记录恢复前后的版本、状态和恢复范围。若有恢复前副本，先按界面支持方式回退；保留原备份和日志，避免连续恢复多份不同时间点的备份。
+Note the version, the state and the restore scope before and after. If you have a pre-restore copy, roll back the way the interface supports; keep the original backup and logs, and avoid restoring several backups from different points in time in a row.
 
-## 备份保管
+## Storing backups
 
-Keybox 和完整密钥状态备份属于高敏感数据：不要上传到公开仓库、Issue、群聊、公开网盘或第三方诊断服务。共享诊断时只提供脱敏后的错误、状态和复现信息。
+Keybox files and full key-state backups are highly sensitive: never upload them to public repositories, issues, group chats, public cloud storage or third-party diagnostics services. When sharing diagnostics, provide only redacted errors, status and reproduction details.

@@ -1,65 +1,65 @@
-# 应用作用域与身份绑定
+# App scope and identity binding
 
-应用作用域决定模块的相关功能覆盖哪些应用。SOTER 身份绑定则决定目标应用使用哪项本地身份配置；两者相关但不是同一设置。
+App scope decides which apps the module's features cover. SOTER identity binding decides which local identity configuration a target app uses. The two are related but they are not the same setting.
 
-## 什么时候需要改作用域
+## When you need to change the scope
 
-仅当某项功能需要作用于特定应用，或排查明确指向应用范围时再调整。若问题涉及所有应用或系统服务，先查看[首次启动与连接状态](./first-run)和[认证故障排查](../troubleshooting/integrity-and-soter)。
+Only adjust it when a feature has to apply to a particular app, or when troubleshooting clearly points at app coverage. If the problem affects every app or a system service, check [first start and connection status](./first-run) and [attestation troubleshooting](../troubleshooting/integrity-and-soter) first.
 
-## 调整单个应用
+## Adjusting a single app
 
-1. 打开 WebUI 的应用作用域页面。
-2. 用应用名称或包名定位目标应用；确认 Android 用户/工作资料中的实例正确。
-3. 记录当前勾选状态，作为回滚依据。
-4. 只调整目标应用需要的作用域或身份绑定，然后保存。
-5. 按页面提示重启目标应用或设备。
-6. 复测目标功能，并确认其他应用未出现新的异常。
+1. Open the app scope page in the WebUI.
+2. Find the target app by name or package name, and make sure you have the right instance for that Android user / work profile.
+3. Note the current tick state, so you can roll back.
+4. Change only the scope or identity binding that app needs, then save.
+5. Restart the target app or the device as the page instructs.
+6. Re-test the target feature and confirm no other app has started misbehaving.
 
-一次只变更一项；不要批量启用无关应用，否则难以判断哪项配置影响结果。
+Change one thing at a time; do not enable unrelated apps in bulk, or you will not be able to tell which setting changed the result.
 
-## 作用域与 SOTER 身份的区别
+## Scope versus SOTER identity
 
-- **应用作用域**：控制模块功能是否覆盖某个应用。
-- **SOTER 身份绑定**：为应用选择或分配身份配置。
-- **本地随机身份**：若当前版本提供此项，先确认本地身份功能已启用，再按应用分配需要的身份。
+- **App scope**: controls whether the module's features cover an app.
+- **SOTER identity binding**: picks or assigns an identity configuration for an app.
+- **Local random identity**: if the current version offers it, confirm the local identity feature is enabled before assigning the identity an app needs.
 
-错误地把三项当作一个开关，可能导致某应用仍未获得预期配置。按[认证、KeyMint 与 SOTER 故障排查](../troubleshooting/integrity-and-soter)逐项核对。
+Treating these three as one switch can leave an app without the configuration you expected. Check them one by one against [attestation, KeyMint and SOTER troubleshooting](../troubleshooting/integrity-and-soter).
 
-## 应用没有生效
+## The app still does not take effect
 
-依次确认：
+Confirm in order:
 
-1. 目标应用及 Android 用户实例正确。
-2. 目标应用已加入所需作用域。
-3. 若功能涉及 SOTER，应用身份绑定存在且本地身份可用。
-4. 已按提示重启应用；如果界面要求重启设备，再执行设备重启。
-5. 测试的是对应功能，不要用另一类认证结果代替判断。
+1. The target app and the Android user instance are right.
+2. The target app has been added to the scope it needs.
+3. If the feature involves SOTER, an identity binding exists and the local identity is usable.
+4. You restarted the app as instructed; if the interface asks for a device reboot, reboot the device.
+5. You are testing the right feature — do not judge it by a different kind of attestation result.
 
-## 常见问题
+## Common problems
 
-### 搜索不到应用
+### The app cannot be found
 
-- 确认应用已安装并完成首次启动（如果应用安装器仍在处理，稍后刷新列表）。
-- 检查是否在不同 Android 用户、工作资料或多用户空间中安装了另一份实例。
-- 尝试按应用名称或包名搜索，并记录实际显示的条目。
-- 列表持续缺少目标应用时，提供模块版本、应用包名和用户空间信息反馈。
+- Confirm the app is installed and has been started at least once (if an installer is still working, refresh the list later).
+- Check whether another copy is installed under a different Android user, work profile or multi-user space.
+- Try searching by app name or package name, and note the entries that actually appear.
+- If the target app is still missing from the list, report the module version, the package name and the user-space details.
 
-### 配置保存后应用仍未生效
+### The app still does not take effect after saving
 
-1. 重新打开该应用的作用域页面确认配置仍存在。
-2. 确认操作的是正确 Android 用户下的应用实例。
-3. 检查功能是否还要求单独设置 SOTER 身份绑定。
-4. 完全退出并重新打开目标应用；如果界面要求重启设备，再按提示重启。
-5. 使用同一功能复测并记录结果。
+1. Reopen that app's scope page and confirm the configuration is still there.
+2. Confirm you acted on the app instance under the correct Android user.
+3. Check whether the feature also needs a separate SOTER identity binding.
+4. Fully close and reopen the target app; if the interface asks for a device reboot, reboot as instructed.
+5. Re-test with the same feature and record the result.
 
-### 应用更新或重新安装后配置不再匹配
+### The configuration stops matching after the app updates or is reinstalled
 
-确认应用包名、用户空间和当前安装实例；重新检查作用域和身份绑定是否仍指向目标项。不要因此批量清空所有应用配置。
+Confirm the package name, the user space and the currently installed instance; re-check whether the scope and identity binding still point at the target. Do not wipe every app's configuration because of this.
 
-### 目标应用有作用域，但其他应用也受影响
+### The target app has scope, but other apps are affected too
 
-记录作用域变更前后的应用范围，恢复无关应用的原值，再一次检查一个相关配置。若影响范围超出预期，先回滚最近一次改动并保存诊断。
+Note which apps were in scope before and after the change, restore the unrelated apps to their original values, and then check one related setting again. If the effect goes wider than expected, roll back the last change first and save diagnostics.
 
-## 回滚
+## Rolling back
 
-恢复变更前记录的作用域与身份绑定，保存后按提示重启并复测。若不记得原值，暂停进一步改动，先查看备份或已有记录，避免连续切换扩大影响。
+Restore the scope and identity binding you recorded before the change, save, then restart and re-test as instructed. If you do not remember the original values, stop making further changes and check your backups or existing notes first, so that repeated switching does not widen the impact.

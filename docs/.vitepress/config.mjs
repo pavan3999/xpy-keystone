@@ -1,48 +1,48 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  lang: 'zh-CN',
-  title: 'XPY Keystone 用户手册',
-  description: 'XPY Keystone 安装、配置、证书管理与故障排查指南',
+  lang: 'en-US',
+  title: 'XPY Keystone user manual',
+  description: 'XPY Keystone installation, configuration, certificate management and troubleshooting guide',
   base: '/xpy-keystone/',
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
-    siteTitle: 'XPY Keystone 手册',
+    siteTitle: 'XPY Keystone manual',
     nav: [
-      { text: '开始使用', link: '/' },
-      { text: '使用指南', link: '/guide/installation' },
-      { text: '故障排查', link: '/troubleshooting/' },
-      { text: '常见问题', link: '/faq/' },
-      { text: '诊断与反馈', link: '/diagnostics' },
-      { text: '关于项目', link: '/about' },
+      { text: 'Getting started', link: '/' },
+      { text: 'Guides', link: '/guide/installation' },
+      { text: 'Troubleshooting', link: '/troubleshooting/' },
+      { text: 'FAQ', link: '/faq/' },
+      { text: 'Diagnostics and feedback', link: '/diagnostics' },
+      { text: 'About', link: '/about' },
       { text: 'GitHub', link: 'https://github.com/YDYBXPY-x/xpy-keystone' }
     ],
     sidebar: [
       {
-        text: '开始使用',
+        text: 'Getting started',
         items: [
-          { text: '手册首页与快速导航', link: '/' },
-          { text: '关于项目与反馈', link: '/about' },
-          { text: '诊断材料准备', link: '/diagnostics' },
-          { text: '安装与更新', link: '/guide/installation' },
-          { text: '首次启动与连接状态', link: '/guide/first-run' }
+          { text: 'Manual home and quick navigation', link: '/' },
+          { text: 'About the project and feedback', link: '/about' },
+          { text: 'Preparing diagnostics', link: '/diagnostics' },
+          { text: 'Install and update', link: '/guide/installation' },
+          { text: 'First start and connection status', link: '/guide/first-run' }
         ]
       },
       {
-        text: '日常管理',
+        text: 'Day-to-day management',
         items: [
-          { text: '证书与 Keybox', link: '/guide/keybox' },
-          { text: '应用作用域与身份绑定', link: '/guide/app-scope' },
-          { text: '备份与恢复', link: '/guide/backup' }
+          { text: 'Certificates and Keybox', link: '/guide/keybox' },
+          { text: 'App scope and identity binding', link: '/guide/app-scope' },
+          { text: 'Backup and restore', link: '/guide/backup' }
         ]
       },
       {
-        text: '问题处理',
+        text: 'Problem solving',
         items: [
-          { text: '故障排查总流程', link: '/troubleshooting/' },
-          { text: '完整性、KeyMint 与 SOTER', link: '/troubleshooting/integrity-and-soter' },
-          { text: '常见问题', link: '/faq/' }
+          { text: 'Troubleshooting overview', link: '/troubleshooting/' },
+          { text: 'Integrity, KeyMint and SOTER', link: '/troubleshooting/integrity-and-soter' },
+          { text: 'FAQ', link: '/faq/' }
         ]
       }
     ],
@@ -52,11 +52,11 @@ export default defineConfig({
         locales: {
           root: {
             translations: {
-              button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+              button: { buttonText: 'Search the docs', buttonAriaLabel: 'Search the docs' },
               modal: {
-                noResultsText: '没有找到结果',
-                resetButtonTitle: '清除搜索条件',
-                footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' }
+                noResultsText: 'No results found',
+                resetButtonTitle: 'Clear the search',
+                footer: { selectText: 'select', navigateText: 'switch', closeText: 'close' }
               }
             }
           }
@@ -65,12 +65,12 @@ export default defineConfig({
     },
     editLink: {
       pattern: 'https://github.com/YDYBXPY-x/xpy-keystone/edit/master/docs/:path',
-      text: '在 GitHub 上编辑此页'
+      text: 'Edit this page on GitHub'
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/YDYBXPY-x/xpy-keystone' }],
     footer: {
-      message: 'GitHub 是项目主站 · Gitee 是国内下载镜像 · 模块内更新继续使用 Gitee',
-      copyright: '文档内容以当前发布版本和设备界面为准。'
+      message: 'GitHub is the project home · Gitee is the download mirror for mainland China · In-module updates keep using Gitee',
+      copyright: 'Documentation content follows the current release and the interface on your device.'
     }
   }
 })

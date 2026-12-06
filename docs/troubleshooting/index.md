@@ -1,91 +1,91 @@
-# 故障排查总流程
+# Troubleshooting overview
 
-本页是问题入口。先确定问题在哪一层，再进入相应专题。原则是：**记录基线 → 复现一次 → 查状态 → 最小变更 → 同项复测 → 必要时回滚 → 整理反馈**。
+Start here. Work out which layer the problem is in, then go to the matching topic. The method is: **record a baseline → reproduce once → check the status → make the smallest change → re-test the same thing → roll back if needed → write up the report**.
 
-## 1. 先记录基线
+## 1. Record a baseline first
 
-在做任何更改前，保存：
+Before changing anything, save:
 
-- 模块版本、Root 管理器及版本、Android 版本、ROM、设备型号。
-- 完整错误文字/状态标签、发生时间和最后一次正常时间。
-- 影响范围：单个应用、多个应用、WebUI，还是系统服务。
-- 最近变更：模块或系统升级、Root 管理器变化、证书同步/切换、作用域或 SOTER 配置、网络变化。
-- 当前 WebUI 状态截图和可导出的诊断信息。
+- Module version, root manager and its version, Android version, ROM, device model.
+- The full error text or status label, when it happened, and the last time it worked.
+- How far it reaches: one app, several apps, the WebUI, or a system service.
+- Recent changes: module or system upgrade, root manager change, certificate sync or switch, scope or SOTER configuration, network change.
+- A screenshot of the current WebUI status and any diagnostics you can export.
 
-**先记录再操作**可以帮助比较前后状态，也便于必要时回滚。
+**Record before you act** so you can compare states and roll back if needed.
 
-## 2. 按现象选路径
+## 2. Pick a path from the symptom
 
-| 现象 | 优先检查 | 专题 |
+| Symptom | Check first | Topic |
 | --- | --- | --- |
-| 安装失败、更新按钮不出现、安装后版本未变 | ZIP 来源、管理器、重启、模块版本 | [安装与更新](../guide/installation) |
-| WebUI 空白、首页字段空、初始化状态停滞 | 模块是否启用、是否重启、初始化/后台同步状态 | [首次启动](../guide/first-run) |
-| 云端未连接、同步超时、Gitee 附件下载失败 | 分清模块下载链路与云端 API 链路，再查网络和状态 | [FAQ 与快速处理](../faq/) |
-| 证书过期、同步失败、状态未应用 | 证书状态、有效期、同步结果、Keybox 页面错误 | [证书与 Keybox](../guide/keybox) |
-| 只有一个应用无法使用功能 | Android 用户实例、应用作用域、身份绑定、应用重启 | [应用作用域](../guide/app-scope) |
-| 多个应用或所有应用同时异常 | 模块整体状态、服务状态、最近系统/模块变更 | [首次启动](../guide/first-run) |
-| 完整性测试未通过或 `Unknown Attestation Key` | 测试工具来源/版本、KeyMint 状态、证书状态、结果层级 | [认证与应用检测](./integrity-and-soter) |
-| SOTER 服务异常 | 作用域、SOTER 身份与本地身份分配 | [SOTER 专题](./integrity-and-soter) |
-| 更新或恢复后状态异常 | 变更时间线、备份来源、恢复范围、回滚结果 | [备份与恢复](../guide/backup) |
-| 不确定问题在哪层 | 先读 [FAQ](../faq/)，再按本页记录和分诊 | [常见问题](../faq/) |
+| Install fails, no update button, version unchanged after install | ZIP source, manager, reboot, module version | [Install and update](../guide/installation) |
+| Blank WebUI, empty home fields, initialisation stuck | Is the module enabled, did you reboot, initialisation/background sync state | [First start](../guide/first-run) |
+| Cloud not connected, sync timeout, Gitee asset download fails | Tell the module download path from the cloud API path, then check network and status | [FAQ and quick fixes](../faq/) |
+| Certificate expired, sync failed, status not applied | Certificate status, expiry, sync result, errors on the Keybox page | [Certificates and Keybox](../guide/keybox) |
+| Only one app cannot use a feature | Android user instance, app scope, identity binding, app restart | [App scope](../guide/app-scope) |
+| Several apps or all apps break at once | Overall module state, service state, recent system/module changes | [First start](../guide/first-run) |
+| Integrity test fails or `Unknown Attestation Key` | Test tool source/version, KeyMint state, certificate state, which layer the result comes from | [Attestation and app checks](./integrity-and-soter) |
+| SOTER service abnormal | Scope, SOTER identity and local identity assignment | [SOTER topic](./integrity-and-soter) |
+| State abnormal after an update or restore | Change timeline, backup source, restore scope, rollback result | [Backup and restore](../guide/backup) |
+| Not sure which layer the problem is in | Read the [FAQ](../faq/) first, then record and triage with this page | [FAQ](../faq/) |
 
-## 3. 判断影响范围
+## 3. Judge how far it reaches
 
-### 仅一个应用异常
+### Only one app is abnormal
 
-优先检查这个应用的版本、安装来源（若相关）、Android 用户/工作资料实例、作用域和身份绑定。用另一个已知正常应用作为对照，避免先改全局配置。
+Check that app's version, install source (if relevant), Android user / work profile instance, scope and identity binding first. Compare against another app you know works, rather than changing global configuration first.
 
-### 多个应用异常
+### Several apps are abnormal
 
-检查模块整体启用状态、相关服务状态、最近一次模块或系统变更。若模块诊断也报告异常，优先保存诊断；不要逐个应用批量改设置。
+Check the module's overall enabled state, the state of the relevant services, and the last module or system change. If the module diagnostics also report a problem, save the diagnostics first; do not batch-change settings app by app.
 
-### WebUI 或系统状态整体异常
+### The WebUI or system status is abnormal overall
 
-确认模块安装与重启流程完成，记录页面显示和服务状态；检查问题是否紧随更新、系统升级、Root 管理器变化或设备重启出现。保留当前数据供定位。
+Confirm the install and reboot flow finished, and note what the page shows and the service states; check whether the problem appeared right after an update, a system upgrade, a root manager change or a reboot. Keep the current data for diagnosis.
 
-### 仅单项测试报错
+### Only a single test reports an error
 
-确认测试应用版本和安装来源，记录具体检测项。检测结果、KeyMint 服务状态、SOTER 应用绑定分别属于不同层，不能相互替代。
+Confirm the test app's version and install source and record the exact check. The test result, the KeyMint service state and the SOTER app binding sit at different layers and cannot stand in for one another.
 
-## 4. 做最小变更并复测
+## 4. Make the smallest change and re-test
 
-1. 选择最贴近错误现象的专题，不同时跟多个互相冲突的教程操作。
-2. 每次只改一项，并记录旧值、新值和时间。
-3. 按界面提示重启目标应用或设备。
-4. 用同一测试、同一应用和尽量相同的网络复测。
-5. 无改善时恢复旧值；若状态更差，停止后续更改并保留诊断。
+1. Pick the topic closest to the error; do not follow several conflicting guides at once.
+2. Change one thing at a time and record the old value, the new value and the time.
+3. Restart the target app or the device as the interface instructs.
+4. Re-test with the same test, the same app and as similar a network as you can.
+5. If nothing improves, restore the old value; if things get worse, stop making changes and keep the diagnostics.
 
-## 5. 不建议作为首步的操作
+## 5. Things not to do as a first step
 
-- 不因单条 `Unknown Attestation Key` 或完整性测试失败就清除 Google Play 数据、恢复出厂设置或重置密钥状态。
-- 不为普通网络错误直接删除 OMK 目录、活动 Keybox 或 KeyMint 持久状态。
-- 不同时更改 PIF、证书、作用域和 SOTER 设置；否则很难确认原因。
-- 不手工覆盖活动 Keybox 文件；优先使用 WebUI 支持的同步、切换、回滚流程。
-- 不把完整备份、Keybox XML、私钥、访问令牌或账号信息上传到公开位置。
+- Do not clear Google Play data, factory reset or reset key state because of a single `Unknown Attestation Key` or integrity test failure.
+- Do not delete the OMK directory, the live Keybox or KeyMint persistent state over an ordinary network error.
+- Do not change PIF, certificates, scope and SOTER settings at the same time; the cause then becomes very hard to identify.
+- Do not overwrite the live Keybox file by hand; prefer the sync, switch and rollback flows the WebUI supports.
+- Do not upload full backups, Keybox XML, private keys, access tokens or account details to a public place.
 
-## 6. 反馈模板
+## 6. Report template
 
-复制下面项目整理后提交：
+Copy these fields, fill them in and submit:
 
 ```text
-模块版本：
-设备型号 / Android / ROM：
-Root 管理器及版本：
-相关应用及版本（如适用）：
-发生时间 / 最后一次正常时间：
-完整错误或状态文字：
-影响范围（单个应用 / 多个应用 / WebUI / 系统服务）：
-复现步骤：
+Module version:
+Device model / Android / ROM:
+Root manager and version:
+Related app and version (if applicable):
+When it happened / last time it worked:
+Full error or status text:
+How far it reaches (one app / several apps / WebUI / system service):
+Steps to reproduce:
 1.
 2.
 3.
-已尝试的检查及每一步结果：
-是否已回滚：
-可提供的脱敏截图或诊断：
+Checks already tried and the result of each:
+Rolled back:
+Redacted screenshots or diagnostics you can share:
 ```
 
-提交前逐项检查附件，移除账号、令牌、设备序列号、Keybox 私钥及完整密钥状态备份。
+Check the attachments item by item before submitting and remove accounts, tokens, device serial numbers, Keybox private keys and full key-state backups.
 
-## 7. 项目与下载入口
+## 7. Project and download links
 
-GitHub 是项目主站、Issue 和主 Release；Gitee 提供国内下载镜像。模块内 `update.json` 继续使用 Gitee。反馈优先提交 [GitHub Issues](https://github.com/YDYBXPY-x/xpy-keystone/issues)，国内访问不便时使用 [Gitee Issues](https://gitee.com/ydybxpy/xpy-keystone/issues)。
+GitHub is the project home, the issue tracker and the source of main releases; Gitee provides the download mirror for mainland China. The module's `update.json` keeps using Gitee. File [GitHub issues](https://github.com/YDYBXPY-x/xpy-keystone/issues) first, and use [Gitee issues](https://gitee.com/ydybxpy/xpy-keystone/issues) when GitHub is hard to reach from mainland China.

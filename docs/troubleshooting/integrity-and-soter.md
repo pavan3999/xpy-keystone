@@ -1,107 +1,107 @@
-# 认证、完整性测试与 SOTER 故障排查
+# Attestation, integrity checks and SOTER troubleshooting
 
-本专题用于区分几类容易混淆的结果：Play Integrity 等完整性评估、KeyMint/Keystore2 密钥与证书状态、Attestation Key 识别、SOTER 应用身份和应用作用域。它们彼此相关，但不是同一个检查。
+This topic separates results that are easy to confuse: integrity assessments such as Play Integrity, KeyMint/Keystore2 key and certificate state, attestation key identification, SOTER app identity and app scope. They are related, but they are not the same check.
 
-## 开始前：记录基线
+## Before you start: record a baseline
 
-开始调整前先保存以下信息：
+Save the following before adjusting anything:
 
-- 模块版本、Root 管理器及版本、Android / ROM 版本、设备型号。
-- 测试应用名称、版本和安装来源（仅在该应用相关时）。
-- 完整错误文字、具体失败项目、发生时间和最后一次正常时间。
-- 是单个应用、多个应用还是所有应用都出现问题。
-- 最近是否更新系统/模块、同步或切换证书、改变作用域或 SOTER 身份。
-- WebUI 中 KeyMint、Keystore2、TEE/StrongBox 与证书页面的相关状态。
+- Module version, root manager and its version, Android / ROM version, device model.
+- Test app name, version and install source (only when that app is relevant).
+- The full error text, the exact failing item, when it happened and the last time it worked.
+- Whether one app, several apps or every app is affected.
+- Whether you recently updated the system or module, synced or switched certificates, or changed scope or SOTER identities.
+- The relevant KeyMint, Keystore2, TEE/StrongBox and certificate states in the WebUI.
 
-不要先改多项设置。先做同一测试的基线复测，确认现象可重复。
+Do not change several settings first. Run the same test again as a baseline and confirm the symptom repeats.
 
-## 快速分流
+## Quick triage
 
-| 观察到的现象 | 优先方向 |
+| What you see | Where to look first |
 | --- | --- |
-| 只有一个完整性测试应用报告失败 | 测试应用版本/来源、失败项、应用自身缓存或兼容性 |
-| 多个测试报告完整性结果异常，但模块服务状态正常 | 证书状态、设备/ROM、配置和服务端判定 |
-| `Unknown Attestation Key` 仅在单个旧工具出现 | 检测工具识别路径或版本兼容性 |
-| 模块诊断也显示 KeyMint/Keystore2 服务异常 | 系统服务/模块状态，先保存诊断再处理 |
-| 仅一个业务应用报 SOTER | 应用作用域、SOTER 身份绑定和目标应用状态 |
-| 多个应用同时报 SOTER | 模块整体状态、本地身份功能与系统服务状态 |
-| 证书页面报告链、解析或匹配错误 | 转到[证书与 Keybox](../guide/keybox)，保留原文件和日志 |
+| Only one integrity test app reports failure | Test app version/source, the failing item, the app's own cache or compatibility |
+| Several tests give odd integrity results, but module service states look normal | Certificate state, device/ROM, configuration and server-side decisions |
+| `Unknown Attestation Key` appears in only one old tool | The tool's detection path or version compatibility |
+| Module diagnostics also show a KeyMint/Keystore2 service fault | System service / module state; save diagnostics before acting |
+| Only one everyday app reports SOTER errors | App scope, SOTER identity binding and the target app's state |
+| Several apps report SOTER errors at once | Overall module state, the local identity feature and system service state |
+| The certificate page reports a chain, parse or match error | Go to [certificates and Keybox](../guide/keybox) and keep the original files and logs |
 
-## 分支 A：Play Integrity 或完整性测试未通过
+## Branch A: Play Integrity or another integrity test fails
 
-完整性评估未通过，不直接等于 KeyMint 密钥生成失败，也不自动说明所有模块服务异常。
+A failed integrity assessment does not by itself mean KeyMint key generation failed, and it does not automatically mean every module service is broken.
 
-### 检查步骤
+### Checks
 
-1. **确认测试程序本身**：记录名称、版本和来源。如果测试程序明确要求 Play 商店版本，使用该测试程序的官方版本。这里检查的是测试工具，不影响 XPY Keystone 模块包继续从 Gitee 下载。
-2. **记录具体失败项目**：区分测试显示的各项结果；不要只记“没过”。保留结果截图和时间。
-3. **确认模块状态**：在 WebUI 查看模块版本、证书状态和相关服务状态。
-4. **区分单项与全局**：用同一测试工具复测一次，并记录其他测试工具或业务应用是否也有同样现象。
-5. **检查冲突配置**：查看是否有其他模块同时管理相同的认证/注入功能。只在能明确回滚时逐项调整，每次只排除一个可疑项后复测。
-6. **按结果继续**：若模块诊断也异常，优先提交脱敏诊断；若只有某个测试工具异常，记录工具兼容性线索；若多个独立测试一致异常，则附上证书和系统状态再反馈。
+1. **Confirm the test program itself**: note its name, version and source. If a test program explicitly requires the Play Store build, use that program's official build. This checks the test tool only; it does not affect XPY Keystone module packages continuing to download from Gitee.
+2. **Record the exact failing items**: distinguish the individual results the test shows; do not just write "it failed". Keep a screenshot of the results and the time.
+3. **Confirm the module state**: check the module version, certificate state and relevant service states in the WebUI.
+4. **Separate the single case from the general one**: re-test once with the same tool, and note whether other tools or everyday apps show the same thing.
+5. **Check for conflicting configuration**: look for another module managing the same attestation or injection features. Adjust items one at a time only where you can clearly roll back, ruling out one suspect before re-testing.
+6. **Continue from the result**: if module diagnostics are also abnormal, submit redacted diagnostics first; if only one test tool is abnormal, note the compatibility clue; if several independent tests fail consistently, attach the certificate and system state when you report.
 
-### 有副作用的缓存操作
+### Cache operations with side effects
 
-清除 Play 商店或 Play 服务数据会重置本地状态，可能要求重新登录或重新初始化；仅在确有应用数据/缓存异常证据时考虑，并先确认账号可恢复。它不是完整性失败的通用修复，也不能保证改变服务端判定。不要因一次测试失败就同时清除多个应用数据。
+Clearing Play Store or Play services data resets local state and may require signing in again or re-initialising; consider it only when there is real evidence of an app data/cache fault, and confirm first that you can recover the account. It is not a general fix for integrity failures, and it cannot guarantee a change in the server-side verdict. Do not clear several apps' data at once because of one failed test.
 
-## 分支 B：`Unknown Attestation Key`
+## Branch B: `Unknown Attestation Key`
 
-该文字表示当前测试程序没有识别到它期待的 Attestation Key。它可能与工具版本、密钥标识方式或测试实现有关；单独出现时不能据此断定 KeyMint/TEE 服务停止工作。
+This text means the current test program did not recognise the attestation key it expected. It can relate to the tool version, how keys are identified, or the test's own implementation; on its own it does not prove the KeyMint/TEE service has stopped working.
 
-1. 更新并记录测试工具版本，按该工具的使用说明重新测试。
-2. 检查模块诊断中的 KeyMint/Keystore2 状态以及证书页面状态。
-3. 与另一个当前版本的检测工具或应用内实际功能交叉比较，记录结果差异。
-4. 若模块本身报告密钥生成失败、证书链解析失败或证书与私钥不匹配，转到[证书与 Keybox 指南](../guide/keybox)，保存完整错误和时间。
-5. 若只有单一旧工具输出 `Unknown Attestation Key`，将工具兼容性列为待核实项，不清除系统数据、不重置密钥、不恢复出厂设置。
+1. Update and note the test tool version, then re-test following that tool's instructions.
+2. Check the KeyMint/Keystore2 state in the module diagnostics and the state on the certificate page.
+3. Cross-check against another current detection tool or a real feature inside an app, and note the differences.
+4. If the module itself reports key generation failure, certificate chain parse failure or a certificate/private-key mismatch, go to the [certificates and Keybox guide](../guide/keybox) and save the full error and the time.
+5. If only one old tool prints `Unknown Attestation Key`, list tool compatibility as something to verify; do not clear system data, reset keys or factory reset.
 
-## 分支 C：KeyMint、Keystore2 或 TEE 状态异常
+## Branch C: KeyMint, Keystore2 or TEE state abnormal
 
-这类问题应先保存证据，不宜立刻恢复或清理持久状态。
+Save the evidence first for these; do not restore or wipe persistent state straight away.
 
-1. 记录 WebUI 中异常服务的名称、状态文字和时间。
-2. 记录最近一次模块安装、系统更新、证书切换或设备重启时间。
-3. 导出模块诊断并确认不含私钥后保存。
-4. 若异常刚好发生在系统/模块变更之后，记录变更顺序；不要同时回退多项内容。
-5. 若异常持续，提交诊断和复现步骤；涉及恢复操作时先参照[备份与恢复](../guide/backup)确认恢复范围。
+1. Note the name of the abnormal service, the status text and the time in the WebUI.
+2. Note when the module was last installed, the system last updated, certificates last switched or the device last rebooted.
+3. Export the module diagnostics, confirm they hold no private keys, and keep them.
+4. If the fault appeared right after a system or module change, note the order of changes; do not roll back several things at once.
+5. If the fault persists, submit the diagnostics and reproduction steps; before any restore, check the [backup and restore](../guide/backup) page to confirm what the restore covers.
 
-不要因为服务状态标签而删除 OMK 文件夹、活动 Keybox 或 KeyMint 持久数据；这类数据可能与已有应用密钥相关。
+Do not delete the OMK folder, the live Keybox or KeyMint persistent data because of a service status label; that data can be tied to existing app keys.
 
-## 分支 D：SOTER 服务异常或应用报错
+## Branch D: SOTER service abnormal or an app reports SOTER errors
 
-SOTER 身份、应用作用域和 KeyMint Attestation 是不同环节。SOTER 报错本身不能直接证明证书无效。
+SOTER identity, app scope and KeyMint attestation are different stages. A SOTER error on its own does not prove the certificate is invalid.
 
-### 只有一个应用报错
+### Only one app reports errors
 
-1. 确认 Android 用户/工作资料中的应用实例正确。
-2. 检查应用是否处于需要的作用域。
-3. 检查该应用的 SOTER 身份绑定是否存在。
-4. 若当前版本提供本地随机身份，分别确认本地身份功能与目标应用分配状态；它们是两个独立设置。
-5. 记录原设置，一次只调整一项，按提示重启目标应用后复测。
+1. Confirm you have the right app instance under the right Android user / work profile.
+2. Check whether the app is in the scope it needs.
+3. Check whether that app has a SOTER identity binding.
+4. If the current version offers local random identities, check the local identity feature and the app's assignment separately; they are two independent settings.
+5. Note the original settings, change one item at a time, restart the target app as instructed and re-test.
 
-### 多个应用或所有应用报错
+### Several or all apps report errors
 
-1. 查看模块整体状态和相关服务诊断。
-2. 检查近期是否同时更改了本地身份、作用域或模块版本。
-3. 先保存当前绑定状态；不要批量重新分配或清空所有身份。
-4. 若模块诊断异常，按系统/模块服务分支收集诊断；若仅身份功能异常，逐个应用恢复或验证绑定。
+1. Check the overall module state and the relevant service diagnostics.
+2. Check whether local identities, scope or the module version were changed at the same time recently.
+3. Save the current binding state first; do not reassign or clear every identity in bulk.
+4. If module diagnostics are abnormal, collect them under the system/module service branch; if only the identity feature is abnormal, restore or verify bindings app by app.
 
-### 复测与回滚
+### Re-testing and rolling back
 
-每项调整后使用同一个应用、同一功能测试。若结果变差，恢复刚才记录的旧值；不要继续叠加其他身份或全局选项。
+After each adjustment, test with the same app and the same feature. If the result gets worse, restore the old values you recorded; do not pile on more identities or global options.
 
-## 分支 E：测试应用版本或来源不符合要求
+## Branch E: the test app's version or source does not meet the requirements
 
-如果检测应用要求官方商店版本，应用来源会影响测试程序自身行为。记录应用名称、版本和来源，再按该应用说明更新或重新安装。此检查与 XPY Keystone ZIP 下载渠道无关：模块内更新仍从 Gitee 获取。
+If a detection app requires the official store build, the app's source affects the test program's own behaviour. Note the app name, version and source, then update or reinstall it following that app's instructions. This check has nothing to do with the XPY Keystone ZIP download channel: in-module updates still come from Gitee.
 
-## 什么时候提交问题
+## When to file an issue
 
-完成基线检查和一次最小复测后仍异常，可提交：
+If it is still abnormal after the baseline checks and one minimal re-test, you can submit:
 
-- 模块版本、设备型号、Android / ROM、Root 管理器和版本。
-- 测试应用名称、版本、来源，以及完整错误/失败项目。
-- 发生时间、影响范围和最后一次正常时间。
-- KeyMint/Keystore2/TEE 状态、证书有效期和同步结果。
-- 已尝试步骤、每一步结果、是否回滚。
-- 已脱敏的状态截图或诊断信息。
+- Module version, device model, Android / ROM, root manager and version.
+- Test app name, version and source, plus the full error or failing items.
+- When it happened, how far it reaches, and the last time it worked.
+- KeyMint/Keystore2/TEE state, certificate expiry and sync results.
+- Steps tried, the result of each, and whether you rolled back.
+- Redacted screenshots or diagnostics.
 
-提交前移除账号、访问令牌、设备序列号、Keybox XML 和任何私钥材料。不要附完整备份。
+Before submitting, remove accounts, access tokens, device serial numbers, Keybox XML and any private key material. Do not attach full backups.

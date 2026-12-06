@@ -1,71 +1,71 @@
-# 首次启动与连接状态
+# First start and connection status
 
-本页帮助你区分“初始化尚在进行”和“初始化结束但出现异常”。首次启动后先观察状态，不要因为短暂空字段立即重复安装或清理数据。
+This page helps you tell "initialisation still running" apart from "initialisation finished but something is wrong". After the first start, watch the status first; do not reinstall or wipe data just because a field is briefly empty.
 
-## 首次打开流程
+## First open
 
-1. 完成[安装与更新](./installation)中的重启步骤。
-2. 打开模块 WebUI，记录首页显示的模块版本和状态文字。
-3. 首次初始化期间保持设备网络可用，并等待页面状态更新。
-4. 初始化结束后再检查云端连接、证书状态和相关服务状态。
-5. 如需进一步设置，先完成证书状态检查，再按需配置应用作用域。
+1. Complete the reboot step in [install and update](./installation).
+2. Open the module WebUI and note the module version and status text on the home page.
+3. Keep the device online during the first initialisation and let the page status update.
+4. Once initialisation ends, check the cloud connection, certificate status and the relevant service states.
+5. If you want to configure more, check the certificate status first, then set up app scope as needed.
 
-具体等待时间与可见字段会随版本和设备不同；以当前 WebUI 的状态提示为准。
+How long it takes and which fields appear depend on the version and the device; trust the status messages in the current WebUI.
 
-## 首页字段为空或显示横杠
+## Home page fields are empty or show a dash
 
-**先判断是否仍在首次初始化。**如果页面正在显示初始化或后台同步中，先等待状态完成，再刷新查看。
+**First work out whether initialisation is still running.** If the page shows initialising or a background sync, wait for it to finish and then refresh.
 
-若初始化已经结束：
+If initialisation has already finished:
 
-1. 记录当前模块版本、首页状态和空字段名称。
-2. 确认模块已安装启用，并已按管理器提示重启。
-3. 查看[证书与 Keybox](./keybox)页面是否有有效状态或错误信息。
-4. 若字段持续为空，导出脱敏诊断，反馈时附上发生时间和截图。
+1. Note the current module version, the home status and the names of the empty fields.
+2. Confirm the module is installed and enabled, and that you rebooted as the manager asked.
+3. Check the [certificates and Keybox](./keybox) page for a valid status or an error message.
+4. If the fields stay empty, export redacted diagnostics and attach the time and a screenshot when you report it.
 
-## 云端状态显示未连接
+## Cloud status shows not connected
 
-先区分这三类网络问题：
+Tell these three kinds of network problem apart first:
 
-- **模块包下载失败**：管理器读取 Gitee Release / `update.json` 的问题。
-- **WebUI 云端未连接**：模块访问其配置的云端 API 的问题。
-- **目标应用自身联网失败**：由应用、系统网络或其服务端决定。
+- **Module package download failure**: the manager reading the Gitee release / `update.json`.
+- **WebUI cloud not connected**: the module reaching its configured cloud API.
+- **The target app's own network failing**: decided by the app, the system network or its server.
 
-按顺序检查，每一步后刷新状态：
+Check in order and refresh the status after each step:
 
-1. **网络可用性**：确认设备当前网络正常；如问题只在某个 Wi-Fi/移动网络出现，可切换网络做一次对照并记录结果。
-2. **模块状态**：确认模块已启用、已重启，记录 WebUI 中的完整状态文字。
-3. **初始化状态**：若页面显示后台初始化或同步中，先等当前任务结束，避免重复触发。
-4. **同步结果**：检查最近一次同步是否完成、页面是否有错误码/错误文字。
-5. **域名解析或服务不可达线索**：若同一网络下多个模块云端请求都超时，记录网络类型、运营商/路由环境和发生时间；不要因此改动系统 DNS、证书或 Root 配置作为第一步。
-6. **复现范围**：记录问题持续还是偶发、切换网络前后差异、是否影响模块下载或只影响云端同步。
-7. **反馈**：仍未连接时导出脱敏诊断，提交设备环境、模块版本、时间和错误文本。
+1. **Network availability**: confirm the device's network is working; if the problem only appears on one Wi-Fi or mobile network, switch networks once as a comparison and note the result.
+2. **Module state**: confirm the module is enabled and you have rebooted, and note the full status text in the WebUI.
+3. **Initialisation state**: if the page shows a background initialisation or sync, wait for the current task to finish instead of triggering it again.
+4. **Sync result**: check whether the last sync completed and whether the page shows an error code or error text.
+5. **DNS or service-unreachable clues**: if several module cloud requests time out on the same network, record the network type, carrier/router environment and time; do not make changing system DNS, certificates or root settings your first move.
+6. **How far it reaches**: note whether the problem is constant or intermittent, what changed after switching networks, and whether module downloads are affected or only cloud sync.
+7. **Report it**: if it still will not connect, export redacted diagnostics and submit the device environment, module version, time and error text.
 
-模块内更新使用 Gitee 地址；模块下载、WebUI 云端连接和目标应用联网是不同链路，反馈时注明是哪一条。
+In-module updates use Gitee addresses; module downloads, the WebUI cloud connection and the target app's own networking are different paths, so say which one you mean.
 
-## 初始化状态长时间不变化
+## Initialisation status does not change for a long time
 
-1. 记录当前页面文字、进度（若显示）和开始时间。
-2. 确认设备网络状态和模块是否刚安装/升级。
-3. 若状态明确显示后台同步，避免重复点初始化或反复重启。
-4. 状态没有终结结果时，先截取页面并导出诊断，再反馈模块版本与时间线。
+1. Note the current page text, the progress (if shown) and the start time.
+2. Check the device network and whether the module was just installed or upgraded.
+3. If the status clearly shows a background sync, avoid tapping initialisation again or rebooting repeatedly.
+4. If the status never reaches a final result, capture the page and export diagnostics, then report the module version and timeline.
 
-不要根据短时间进度不变就删除同步文件或清理证书目录。
+Do not delete sync files or clean the certificate directory just because progress has not moved for a short while.
 
-## 服务状态异常
+## Service status abnormal
 
-如果 KeyMint、Keystore2、TEE / StrongBox 或模块状态异常：
+If KeyMint, Keystore2, TEE / StrongBox or the module status is abnormal:
 
-1. 截取状态页并记录异常发生时间。
-2. 对照模块版本、Android/ROM、Root 方案和最近变更。
-3. 检查是否刚进行模块升级、证书变更或系统更新。
-4. 优先导出诊断并按对应专题排查。
+1. Capture the status page and note when the problem started.
+2. Compare the module version, Android/ROM, root solution and recent changes.
+3. Check whether you just upgraded the module, changed certificates or updated the system.
+4. Prefer exporting diagnostics and working through the matching topic.
 
-不要因为状态标签异常就删除 OMK 数据目录或清除 KeyMint 持久状态；这类操作可能影响已有应用密钥。涉及恢复时先备份并确认恢复范围。
+Do not delete the OMK data directory or clear KeyMint persistent state just because a status label looks wrong; that kind of action can affect existing app keys. If you need to restore, back up first and confirm what the restore covers.
 
-## 首次启动完成后的建议顺序
+## Suggested order after the first start
 
-- 先查看[证书与 Keybox](./keybox)状态。
-- 只在需要时设置[应用作用域](./app-scope)。
-- 确认配置后建立一次受控的[备份](./backup)。
-- 发生认证或应用报错时进入[认证故障排查](../troubleshooting/integrity-and-soter)。
+- Check the [certificates and Keybox](./keybox) status first.
+- Set up [app scope](./app-scope) only when you need it.
+- Once the configuration is settled, make one controlled [backup](./backup).
+- When an attestation or app error appears, go to [attestation troubleshooting](../troubleshooting/integrity-and-soter).

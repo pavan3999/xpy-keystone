@@ -1,181 +1,181 @@
-# 常见问题与快速处理
+# FAQ and quick fixes
 
-本页按用户遇到问题的阶段分类。每项先给结论，再列检查顺序；如果问题涉及多个层面，使用[故障排查总流程](../troubleshooting/)收集信息后再进入专题。
+This page is grouped by the stage at which people hit a problem. Each entry gives the answer first, then the order to check things in; if a problem spans several layers, use the [troubleshooting overview](../troubleshooting/) to collect information before going to a topic page.
 
-## 一、下载、安装与更新
+## 1. Download, install and update
 
-### 模块应从哪里下载？
+### Where should I download the module from?
 
-GitHub 是项目主站和主 Release；Gitee 是国内下载镜像。设备日常更新优先使用 Gitee，模块内更新清单 `update.json` 的 `zipUrl` 与 `changelog` 保持 Gitee 地址。双端同版本 Release 应为同一个 ZIP 和相同 SHA-256。
+GitHub is the project home and the source of main releases; Gitee is the download mirror for mainland China. Everyday device updates should use Gitee, and the `zipUrl` and `changelog` in the module update manifest `update.json` keep Gitee addresses. The same-version releases on both sides should be the same ZIP with the same SHA-256.
 
-### 下载后怎样确认拿到的是模块包？
+### How do I know the download is the module package?
 
-从对应 Release 的附件下载 `XPY-Keystone-*.zip`。不要选 GitHub/Gitee 页面自动生成的 `Source code` 源码归档。若 Release 提供 `.sha256`，可按系统工具核对下载文件；核对失败时重新下载，不要安装不完整文件。
+Download `XPY-Keystone-*.zip` from the assets of the matching release. Do not pick the `Source code` archive the GitHub/Gitee page generates. If the release provides a `.sha256`, check the downloaded file with your system tools; if the check fails, download it again rather than installing an incomplete file.
 
-### 管理器没有显示更新按钮
+### The manager shows no update button
 
-1. 记录当前模块版本和 Release 最新版本。
-2. 确认管理器支持模块原生更新并能读取更新清单。
-3. 更新清单中的 Gitee 地址应能从设备网络访问。
-4. 管理器仍未显示入口时，从 Gitee Releases 下载目标 ZIP 并手动安装。
+1. Note the current module version and the newest release version.
+2. Confirm the manager supports native module updates and can read the update manifest.
+3. The Gitee address in the update manifest should be reachable from the device's network.
+4. If the manager still shows no entry, download the target ZIP from Gitee releases and install it manually.
 
-不同管理器检查更新的时机和界面不同；没有按钮不等于安装包损坏。
+Managers differ in when they check for updates and what they show; a missing button does not mean the package is broken.
 
-### 安装提示 `No content provider: content://...`
+### Installing shows `No content provider: content://...`
 
-把 ZIP 保存到设备本地存储，再从 KernelSU / Magisk 的“从存储安装”入口直接选择文件。通过其他应用的“分享”或“打开方式”传递临时 `content://` 地址时，管理器可能拿不到持续读取权限。
+Save the ZIP to local storage on the device, then pick the file directly from the "Install from storage" entry in KernelSU / Magisk. When another app passes a temporary `content://` address through "Share" or "Open with", the manager may not get lasting read permission.
 
-### 安装显示成功，但 WebUI 没变化
+### Install says success, but the WebUI has not changed
 
-先确认管理器中安装的模块版本与所选 ZIP 一致，再按管理器提示重启设备。重启后重新打开 WebUI，确认首页显示的模块版本。不要连续安装多个版本；仍不一致时提供安装日志、模块版本和管理器版本。
+First confirm the module version installed in the manager matches the ZIP you chose, then reboot as the manager asks. Reopen the WebUI after the reboot and check the module version on the home page. Do not install several versions in a row; if it still does not match, provide the install log, the module version and the manager version.
 
-### 更新后模块显示停用或服务异常
+### After an update the module shows as disabled or a service is abnormal
 
-记录完整状态文字、更新前后版本、重启情况和模块管理器。确认模块条目是否启用；检查系统是否完成重启和模块挂载。持续异常时先导出诊断，不要先删模块状态目录或重置 KeyMint 数据。
+Note the full status text, the version before and after, whether you rebooted, and the module manager. Check whether the module entry is enabled, and whether the system finished rebooting and mounting the module. If it stays abnormal, export diagnostics first rather than deleting the module state directory or resetting KeyMint data.
 
-## 二、首次打开与 WebUI
+## 2. First open and the WebUI
 
-### 首页字段为空、横杠或暂时没有数据
+### Home page fields are empty, show a dash, or have no data yet
 
-首次初始化和后台同步尚未结束时，字段可能暂时为空。等待界面状态结束后刷新。如果初始化已经结束仍为空，记录模块版本、字段名称和首页状态，并查看证书页面及诊断信息。
+While the first initialisation and background sync are still running, fields can be empty for a while. Wait for the interface status to finish, then refresh. If initialisation has ended and they are still empty, note the module version, the field names and the home status, and check the certificate page and diagnostics.
 
-### WebUI 打不开或页面空白
+### The WebUI will not open, or the page is blank
 
-1. 确认模块管理器中模块已安装并启用。
-2. 按安装流程重启设备，再从管理器提供的 WebUI 入口打开。
-3. 记录页面是加载失败、空白还是显示错误文字，并保存发生时间。
-4. 若只在特定浏览器或管理器中出现，记录应用名称和版本；比较其他入口的表现。
-5. 导出脱敏诊断后反馈。不要把页面空白直接归因于证书或清除持久状态。
+1. Confirm the module is installed and enabled in the manager.
+2. Reboot following the install flow, then open it from the WebUI entry the manager provides.
+3. Note whether the page failed to load, is blank, or shows error text, and save the time.
+4. If it only happens in a particular browser or manager, note the app name and version and compare with other entry points.
+5. Export redacted diagnostics and report it. Do not blame the certificate for a blank page or clear persistent state.
 
-### 页面显示版本与实际安装版本不同
+### The version the page shows differs from what is installed
 
-确认是否重启、是否通过管理器安装了目标 ZIP，以及是否打开了当前模块条目对应的 WebUI。提交问题时同时提供管理器显示版本与 WebUI 显示版本。
+Confirm whether you rebooted, whether you installed the target ZIP through the manager, and whether you opened the WebUI belonging to the current module entry. When filing an issue, give both the version the manager shows and the version the WebUI shows.
 
-### 云端状态未连接，但模块可以打开
+### Cloud status says not connected, but the module opens fine
 
-模块 UI 可打开与云端 API 可访问是两件事。先检查设备网络和 WebUI 的完整云端状态，再记录最后一次成功时间。模块包下载走 Gitee，WebUI 云端接口走模块配置的服务，两条链路应分开测试和描述。
+The module UI opening and the cloud API being reachable are two different things. Check the device network and the full cloud status in the WebUI first, then note the last time it worked. Module package downloads go through Gitee, while the WebUI cloud API goes to the service the module is configured for; test and describe the two paths separately.
 
-## 三、网络与同步
+## 3. Network and sync
 
-### 云端同步失败或超时
+### Cloud sync fails or times out
 
-1. 检查设备网络能否正常访问互联网；切换网络仅作为对照测试。
-2. 确认模块已完成安装和重启，查看 WebUI 是否正在后台同步。
-3. 记录同步开始时间、结束状态、完整错误和是否曾成功。
-4. 同步任务仍运行时不要连续重复点击；等待当前状态明确结束。
-5. 失败后保留现有有效证书和日志，导出脱敏诊断。
+1. Check whether the device can reach the internet normally; switching networks is only a comparison test.
+2. Confirm the module finished installing and rebooting, and check whether the WebUI is syncing in the background.
+3. Note when the sync started, its final state, the full error and whether it ever succeeded.
+4. Do not tap repeatedly while the sync task is running; wait for the current state to end clearly.
+5. After a failure, keep the existing valid certificate and logs, and export redacted diagnostics.
 
-### 页面停在进度中或显示后台同步
+### The page sits on a progress state or shows a background sync
 
-部分初始化任务在后台运行，页面进度和证书详情可能不会同时刷新。先等待状态更新，再查看同步结果。不要为了让进度条变化而重复初始化或清理证书目录。
+Some initialisation tasks run in the background, so page progress and certificate details may not refresh together. Wait for the status to update before checking the sync result. Do not re-run initialisation or clean the certificate directory just to make the progress bar move.
 
-### Gitee 下载慢、失败或链接打不开
+### Gitee downloads are slow, fail, or the link will not open
 
-先确认访问的是 Release 附件链接而非源码归档；可切换网络后重试。需要核对版本时查看 GitHub 主 Release。设备模块更新清单保持 Gitee，下载故障不代表 WebUI 云端 API 故障。
+First confirm you are opening a release asset link rather than the source archive; try again after switching networks. Check the main GitHub release when you need to confirm the version. The device update manifest keeps using Gitee, and a download fault does not mean the WebUI cloud API is faulty.
 
-## 四、证书与 Keybox
+## 4. Certificates and Keybox
 
-### 证书显示过期、无效或未应用
+### The certificate shows expired, invalid, or not applied
 
-记录证书状态、有效期、当前模块版本和同步结果。按[证书与 Keybox 指南](../guide/keybox)检查页面状态；若需要同步，使用 WebUI 当前版本提供的操作并等结果结束。不要直接编辑活动 Keybox 文件。
+Note the certificate status, the expiry, the current module version and the sync result. Check the page state against the [certificates and Keybox guide](../guide/keybox); if you need to sync, use the action the current WebUI version offers and wait for it to finish. Do not edit the live Keybox file directly.
 
-### 同步成功但状态没有改变
+### The sync succeeded but the status has not changed
 
-确认页面显示的是当前设备实际使用状态，而不是历史版本列表；记录同步完成时间并刷新 WebUI。若状态仍旧，保留同步结果和诊断，不要连续下载或切换多份证书。
+Confirm the page is showing the state the device actually uses, not the history list; note when the sync finished and refresh the WebUI. If the status is unchanged, keep the sync result and diagnostics; do not keep downloading or switching between several certificates.
 
-### Keybox 链或私钥匹配报错
+### Keybox chain or private-key match error
 
-保留完整错误文字、同步时间和原有文件。匹配错误意味着当前材料未通过模块校验，应停止重复写入，导出脱敏诊断并反馈。不要把 XML 或私钥发到 Issue。
+Keep the full error text, the sync time and the original files. A match error means the current material failed the module's check: stop writing repeatedly, export redacted diagnostics and report it. Do not post the XML or private key to an issue.
 
-### 怎样回滚证书
+### How do I roll back a certificate?
 
-先确认需要恢复的版本和现有回滚副本，再使用 WebUI 中该版本提供的回滚功能。完成后检查当前证书状态、有效期和目标应用行为。不要用手工复制覆盖活动文件；回滚失败时停止并保存日志。
+First confirm which version you need to restore and that a rollback copy exists, then use the rollback feature the WebUI of that version offers. Afterwards, check the current certificate status, the expiry and how the target app behaves. Do not overwrite the live file by hand; if the rollback fails, stop and keep the logs.
 
-### Keybox 可以作为诊断附件吗？
+### Can a Keybox be attached as diagnostics?
 
-不可以。Keybox 含私钥，完整文件和包含它的备份都属于敏感数据。只提交脱敏状态、错误文字和诊断包中确认不含密钥的部分。
+No. A Keybox contains a private key, and both the complete file and any backup containing it are sensitive. Submit only redacted status, error text and the parts of a diagnostics package you have confirmed hold no keys.
 
-## 五、应用作用域与 SOTER
+## 5. App scope and SOTER
 
-### 只有一个应用没有生效
+### Only one app does not take effect
 
-优先检查该应用的 Android 用户实例、作用域是否启用、是否需要重启应用，以及相关身份绑定是否存在。一次只改一项并复测；其他应用正常时，不要先改全局配置。
+Check that app's Android user instance, whether the scope is enabled, whether the app needs a restart, and whether the relevant identity binding exists. Change one thing at a time and re-test; when other apps are fine, do not change global configuration first.
 
-### 所有应用都异常
+### Every app is affected
 
-检查模块整体状态、KeyMint/Keystore2/TEE 服务状态、最近的模块或系统变更。全局异常与单个应用配置的排查路径不同，先收集模块诊断再调整设置。
+Check the overall module state, the KeyMint/Keystore2/TEE service states and the most recent module or system change. A global fault and a single app's configuration are investigated differently, so collect module diagnostics before adjusting settings.
 
-### SOTER 错误是否等于证书错误？
+### Is a SOTER error the same as a certificate error?
 
-不等于。SOTER 身份、应用绑定、KeyMint Attestation 和完整性判定是不同环节。根据错误文字进入[认证、KeyMint 与 SOTER 专题](../troubleshooting/integrity-and-soter)，不要用一项检测的结果代替另一项。
+No. SOTER identity, app binding, KeyMint attestation and integrity verdicts are different stages. Follow the error text into the [attestation, KeyMint and SOTER topic](../troubleshooting/integrity-and-soter), and do not use one check's result in place of another's.
 
-### 本地随机身份和应用身份分配有什么区别？
+### What is the difference between a local random identity and assigning an app identity?
 
-如果当前版本提供这两项，它们是分开的配置：本地身份能力需要启用，目标应用还需要有对应身份分配。按[应用作用域指南](../guide/app-scope)检查，不要仅开启一个开关就断定应用已绑定。
+If the current version offers both, they are separate settings: the local identity feature has to be enabled, and the target app also needs an identity assigned to it. Check with the [app scope guide](../guide/app-scope); do not conclude an app is bound just because one switch is on.
 
-## 六、完整性测试与 Attestation Key
+## 6. Integrity tests and attestation keys
 
-### 完整性测试未通过
+### An integrity test does not pass
 
-先确认测试应用版本和安装来源、记录具体失败项目，再检查证书是否成功应用和模块状态。完整性评估结果不是 KeyMint 服务健康检查；服务器端判定也可能变化。按[专题流程](../troubleshooting/integrity-and-soter)逐项复测。
+First confirm the test app's version and install source and record the exact failing items, then check whether the certificate was applied successfully and what the module state is. An integrity verdict is not a KeyMint service health check, and the server-side decision can change as well. Re-test item by item following the [topic guide](../troubleshooting/integrity-and-soter).
 
-### 显示 `Unknown Attestation Key`
+### It shows `Unknown Attestation Key`
 
-这表示检测工具未识别 Attestation Key，也可能受工具版本或识别路径影响。对照模块诊断中 KeyMint/Keystore2 状态和其他测试结果。仅有这一条时，不要清除 Play 数据、重置密钥状态或恢复出厂设置。
+This means the detection tool did not recognise the attestation key, and it can also be affected by the tool version or its detection path. Compare with the KeyMint/Keystore2 state in the module diagnostics and with other test results. With only this one line, do not clear Play data, reset key state or factory reset.
 
-### 某个测试应用要求从 Google Play 安装
+### A test app requires installing from Google Play
 
-这项要求指测试应用自身的版本来源，不是 XPY Keystone ZIP 的下载渠道。XPY Keystone 的设备更新仍使用 Gitee；按测试应用自己的说明安装或更新测试工具。
+That requirement concerns the test app's own version source, not the download channel for the XPY Keystone ZIP. XPY Keystone device updates still use Gitee; install or update the test tool following that app's own instructions.
 
-### 认证结果可以保证通过吗？
+### Can attestation results be guaranteed to pass?
 
-不能保证。结果受到设备实现、ROM、Root 状态、证书、应用版本、配置和服务端策略等因素影响。文档提供的是定位步骤，不是对检测结果的承诺。
+No. Results depend on the device implementation, ROM, root state, certificate, app version, configuration and server-side policy. This documentation gives steps for narrowing a problem down, not a promise about any test result.
 
-## 七、备份与恢复
+## 7. Backup and restore
 
-### 备份文件应该保存在哪里？
+### Where should backup files be kept?
 
-只保存到受控的本机私有位置，并记录时间、设备和模块版本。不要上传到公开网盘、Issue、群聊或日志服务。
+Only in a controlled, private location on your own device, with the time, the device and the module version noted. Do not upload them to public cloud storage, issues, group chats or logging services.
 
-### 恢复前要检查什么？
+### What should I check before restoring?
 
-核对备份来源、时间、模块版本和恢复内容；保存当前错误与诊断；确认要恢复的范围，并准备回退副本。证书问题优先使用证书回滚，不要为了修复单一同步失败恢复整份密钥状态。
+Check the backup source, time, module version and what it restores; save the current error and diagnostics; confirm the scope you are restoring and prepare a fallback copy. For certificate problems, prefer a certificate rollback rather than restoring the whole key state to fix one failed sync.
 
-### 恢复后出现新问题
+### New problems appear after a restore
 
-停止进一步覆盖，保留原备份和恢复日志，记录恢复前后状态。使用已知的回退副本恢复原配置，或导出诊断寻求协助；不要删除原始备份。
+Stop overwriting anything further, keep the original backup and the restore log, and note the state before and after. Restore your original configuration from a known fallback copy, or export diagnostics and ask for help; do not delete the original backup.
 
-## 八、反馈与版本
+## 8. Feedback and versions
 
-### Issue 应提供哪些信息？
+### What should an issue include?
 
-至少写明模块版本、设备型号、Android/ROM、Root 方案与版本、完整错误、发生时间、复现步骤、影响范围、已尝试操作和结果。只上传脱敏后的截图或诊断信息。具体收集顺序见[诊断与反馈材料准备](../diagnostics)。
+At minimum the module version, device model, Android/ROM, root solution and version, the full error, when it happened, reproduction steps, how far it reaches, and the actions you tried with their results. Upload only redacted screenshots or diagnostics. For the exact collection order, see [preparing diagnostics and feedback material](../diagnostics).
 
-### GitHub 和 Gitee 反馈选哪个？
+### Should I report on GitHub or Gitee?
 
-优先使用 GitHub Issues；若国内访问不便，可使用 Gitee Issues。版本主记录以 GitHub 为准，Gitee 提供国内下载镜像。
+Prefer GitHub issues; if GitHub is hard to reach from mainland China, use Gitee issues. GitHub is the record of truth for versions, and Gitee provides the download mirror.
 
-### 如何描述“突然坏了”
+### How do I describe "it suddenly broke"?
 
-补充最后一次正常时间、最近系统/模块/管理器升级、网络变化、证书或作用域改动、是否只影响一个应用。按排障索引逐项记录结果，不要同时做多个无法回滚的操作。
+Add the last time it worked, any recent system/module/manager upgrade, network changes, certificate or scope changes, and whether only one app is affected. Record the results item by item following the troubleshooting index, and do not make several changes at once that you cannot roll back.
 
-## 页面按钮或字段和文档不同
+## The buttons or fields differ from this documentation
 
-界面会随模块版本变化，先确认 WebUI 当前显示的模块版本，再查看对应 GitHub Release 说明。不要照着旧版截图寻找并不存在的按钮；反馈时附当前页面截图和版本号。
+The interface changes between module versions: check which module version the WebUI shows, then read the release notes of the matching GitHub release. Do not hunt for buttons from old screenshots that no longer exist; attach a screenshot of the current page and the version number when reporting.
 
-## 当前是支持范围内的问题吗？
+## Is my problem in scope for support?
 
-先确认问题是否与模块功能直接相关，并记录模块是否正常启用、WebUI 是否能读取状态。第三方应用自身限制、ROM/Root 差异和服务端判定也可能影响结果；描述时分清模块报告、系统服务状态和应用侧提示。
+First confirm whether the problem relates directly to a module feature, and note whether the module is enabled properly and whether the WebUI can read the status. Limits inside third-party apps, ROM/root differences and server-side decisions can all affect the result; when describing it, keep the module's report, the system service state and the app-side message apart.
 
-## 还有哪些常见问题可能遇到？
+## What other common problems might I hit?
 
-- **安装包下载中断或校验失败**：重新从 Release 附件下载，并核对 `.sha256`（如果该版本提供）；不要安装不完整包。
-- **重启后问题才出现**：记录重启前后状态、模块和系统版本，说明是否执行了升级或配置变更。
-- **更换网络后结果变化**：分别记录 Gitee 下载、WebUI 云端连接和目标应用访问情况，不把三者视作同一链路。
-- **问题偶发，暂时不能复现**：记录发生时间和当时操作；先不要连续更改设置，以免丢失复现条件。
-- **诊断包太大或含敏感数据**：先检查内容，只提交与问题相关且脱敏的部分，不发送完整密钥备份。
-- **回滚后仍异常**：确认恢复的是此前记录的配置，检查是否还需按界面提示重启；保留恢复前后的诊断。
+- **The package download is interrupted or fails its check**: download again from the release assets and verify the `.sha256` (if that version provides one); never install an incomplete package.
+- **The problem only appears after a reboot**: note the state before and after, the module and system versions, and whether you upgraded or changed configuration.
+- **Results change after switching networks**: record the Gitee download, the WebUI cloud connection and the target app's access separately; they are not one path.
+- **The problem is intermittent and will not reproduce**: note when it happened and what you were doing; avoid changing settings repeatedly, which can destroy the conditions that reproduce it.
+- **The diagnostics package is too big or holds sensitive data**: check the contents and submit only the parts relevant to the problem, with sensitive data redacted; never send a full key backup.
+- **It is still abnormal after a rollback**: confirm you restored the configuration you recorded earlier and whether the interface still asks for a reboot; keep the diagnostics from before and after the restore.
 
-## 仍未解决
+## Still not resolved
 
-从[故障排查总流程](../troubleshooting/)开始，整理环境、错误、影响范围和已尝试步骤；涉及证书、SOTER 或完整性问题时进入对应专题。反馈前先移除账号、访问令牌、设备序列号和所有私钥材料。
+Start with the [troubleshooting overview](../troubleshooting/) and put together the environment, error, how far it reaches and the steps you tried; for certificate, SOTER or integrity problems, go to the matching topic. Before reporting, remove accounts, access tokens, device serial numbers and all private key material.

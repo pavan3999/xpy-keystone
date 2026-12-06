@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: XPY Keystone 用户帮助文档
+  - name: XPY Keystone user documentation
     url: https://ydybxpy-x.github.io/xpy-keystone/
-    about: 先查看安装、证书、作用域和常见问题说明
+    about: Read the installation, certificate, scope and FAQ pages first

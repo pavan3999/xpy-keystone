@@ -1,41 +1,41 @@
-### 提交前检查
+### Before you submit
 
-- [ ] 已阅读 [XPY Keystone 用户手册](https://ydybxpy-x.github.io/xpy-keystone/) 和 [故障排查索引](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/)
-- [ ] 已搜索已有问题，确认不是重复反馈
-- [ ] 已填写模块版本、设备环境和完整报错
-- [ ] 已脱敏账号、访问令牌、Keybox 私钥及设备序列号
+- [ ] I have read the [XPY Keystone user manual](https://ydybxpy-x.github.io/xpy-keystone/) and the [troubleshooting index](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/)
+- [ ] I have searched existing issues and this is not a duplicate
+- [ ] I have filled in the module version, device environment and full error
+- [ ] I have redacted accounts, access tokens, Keybox private keys and device serial numbers
 
-### 问题类型
+### Type of issue
 
-- [ ] 故障 / Bug
-- [ ] 使用问题
-- [ ] 功能建议
+- [ ] Bug / fault
+- [ ] Usage question
+- [ ] Feature request
 
-### 环境
+### Environment
 
-- 模块版本：
-- 设备型号 / Android 版本：
-- ROM：
-- Root 方案 / 版本：
-- 模块管理器版本：
-- 相关应用 / 版本 / 安装来源（如适用）：
+- Module version:
+- Device model / Android version:
+- ROM:
+- Root solution / version:
+- Module manager version:
+- Related app / version / install source (if any):
 
-### 现象与复现
+### Symptoms and reproduction
 
-- 发生时间及影响范围：
-- 预期结果：
-- 实际结果 / 完整错误：
-- 复现步骤：
-  1. [填写操作前状态]
-  2. [填写执行的操作]
-  3. [填写观察到的结果]
+- When it happened and how far it reaches:
+- Expected result:
+- Actual result / full error:
+- Steps to reproduce:
+  1. [state before the action]
+  2. [what you did]
+  3. [what you observed]
 
-### 已尝试操作及结果
+### Checks already tried and results
 
-- 操作：
-- 结果：
-- 是否回滚：
+- Action:
+- Result:
+- Rolled back:
 
-### 脱敏日志或截图
+### Redacted logs or screenshots
 
-请确认附件不含账号、令牌、私钥、完整备份或设备序列号。
+Please confirm the attachment contains no accounts, tokens, private keys, full backups or device serial numbers.

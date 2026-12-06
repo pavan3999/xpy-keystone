@@ -1,62 +1,62 @@
-# 诊断与反馈材料准备
+# Preparing diagnostics and feedback material
 
-本页说明如何把问题描述清楚、如何选择诊断材料，以及公开反馈前需要检查哪些信息。目标是提供足够定位的信息，同时不暴露密钥和个人数据。
+This page explains how to describe a problem clearly, which diagnostics to pick, and what to check before posting publicly. The aim is to give enough to locate the problem without exposing keys or personal data.
 
-## 什么时候导出诊断
+## When to export diagnostics
 
-适合在以下情况收集诊断：
+Collecting diagnostics suits these situations:
 
-- WebUI 显示 KeyMint、Keystore2、TEE / StrongBox 或模块服务异常。
-- 云端同步失败或状态持续不更新。
-- 同一问题能稳定复现，且已记录发生时间和完整错误。
-- 按对应排查专题做过最小检查后仍无结论。
+- The WebUI shows an error for KeyMint, Keystore2, TEE / StrongBox or a module service.
+- Cloud sync fails, or the status simply never updates.
+- The same problem reproduces reliably and you have recorded when it happened and the full error.
+- You have done the minimal checks in the matching troubleshooting topic and still have no answer.
 
-如果只是 Gitee 下载速度慢、浏览器打不开页面或单次测试工具提示，不一定需要完整诊断包；先记录下载链接/工具版本和错误即可。
+If the only problem is a slow Gitee download, a page that will not open in the browser, or a one-off test tool warning, a full diagnostics package is not necessarily needed; record the download link or tool version and the error first.
 
-## 收集步骤
+## Collecting it
 
-1. 记录模块版本、Root 管理器及版本、Android/ROM、设备型号。
-2. 记录问题应用名称/版本/来源（仅在与问题相关时），以及发生时间。
-3. 复制完整错误文字，并标记影响范围：单应用、多应用、WebUI 或系统服务。
-4. 记录复现步骤、操作前状态、每次操作后的结果和回滚情况。
-5. 使用模块 WebUI 当前提供的诊断导出功能，或截取相关状态页。
-6. 提交前检查材料是否包含敏感内容；如有，只提供必要且已脱敏的部分。
+1. Record the module version, root manager and its version, Android/ROM and device model.
+2. Record the affected app's name, version and source (only when relevant), and when the problem happened.
+3. Copy the full error text and note how far it reaches: one app, several apps, the WebUI or a system service.
+4. Record the reproduction steps, the state before you acted, the result after each action, and whether you rolled back.
+5. Use the diagnostics export the module WebUI currently offers, or capture the relevant status pages.
+6. Before submitting, check the material for sensitive content; if there is any, share only the necessary, redacted parts.
 
-## 区分网络问题类型
+## Telling network problems apart
 
-- **ZIP 下载**：记录 Gitee/GitHub 的 Release 页面或附件是否可达、下载是否中断、文件哈希是否匹配。
-- **模块云端连接/证书同步**：记录 WebUI 云端状态、同步开始/结束时间、同步结果和错误。
-- **目标应用联网**：记录应用本身的错误与网络环境，不把它直接等同于模块同步问题。
+- **ZIP download**: record whether the Gitee/GitHub release page or asset is reachable, whether the download was interrupted, and whether the file hash matches.
+- **Module cloud connection / certificate sync**: record the WebUI cloud status, when the sync started and ended, its result and the error.
+- **The target app's own network access**: record the app's own error and network environment, and do not treat it as the same thing as a module sync problem.
 
-不同链路的日志和处理方式不同，反馈时写清楚具体是哪一条。
+Different paths have different logs and different fixes, so say clearly which one you mean.
 
-## 提交前的脱敏清单
+## Redaction checklist before submitting
 
-逐项查看截图、日志和附件，移除：
+Go through screenshots, logs and attachments and remove:
 
-- Keybox XML、私钥、完整密钥状态备份。
-- 账号、邮箱、访问令牌、Cookie、密码或验证码。
-- 设备序列号、IMEI、Android ID 等可识别设备的信息。
-- 个人文件路径、通知内容或与问题无关的应用数据。
+- Keybox XML, private keys, full key-state backups.
+- Accounts, email addresses, access tokens, cookies, passwords or verification codes.
+- Device serial numbers, IMEI, Android ID and other identifying device information.
+- Personal file paths, notification contents, or app data unrelated to the problem.
 
-诊断包可能包含敏感设备信息；导出后由提交者人工检查。不要因为文件名写着“诊断”就默认它适合公开上传。
+A diagnostics package may contain sensitive device information; the person submitting it should check it by hand. Never assume it is safe to post publicly just because the file is called "diagnostics".
 
-## 建议的反馈格式
+## Suggested report format
 
 ```text
-模块版本：
-设备型号 / Android / ROM：
-Root 管理器及版本：
-问题应用（如相关）：
-发生时间 / 最后一次正常时间：
-完整错误或状态文字：
-影响范围：
-复现步骤：
-已尝试的检查及每一步结果：
-是否已回滚：
-随附材料（已脱敏）：
+Module version:
+Device model / Android / ROM:
+Root manager and version:
+Affected app (if relevant):
+When it happened / last time it worked:
+Full error or status text:
+How far it reaches:
+Steps to reproduce:
+Checks already tried and the result of each:
+Rolled back:
+Attachments (redacted):
 ```
 
-## 提交入口
+## Where to submit
 
-优先提交 [GitHub Issues](https://github.com/YDYBXPY-x/xpy-keystone/issues)；国内访问不便时使用 [Gitee Issues](https://gitee.com/ydybxpy/xpy-keystone/issues)。提交前可再看[故障排查总流程](./troubleshooting/)和[关于项目与反馈](./about)。
+File [GitHub issues](https://github.com/YDYBXPY-x/xpy-keystone/issues) first; use [Gitee issues](https://gitee.com/ydybxpy/xpy-keystone/issues) when GitHub is hard to reach from mainland China. Before submitting, you may want to re-read the [troubleshooting overview](./troubleshooting/) and [about the project and feedback](./about).

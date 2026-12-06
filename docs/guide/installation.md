@@ -1,93 +1,93 @@
-# 安装与更新
+# Install and update
 
-本页说明从哪里获取模块包、如何安装，以及模块内更新走哪条下载链路。
+This page covers where to get the module package, how to install it, and which download path in-module updates take.
 
-## 先了解平台分工
+## Which platform does what
 
-- **GitHub**：项目主站、文档和主 Release。
-- **Gitee**：国内下载镜像，Release 包与 GitHub 同版本同步。
-- **模块内更新**：`update.json` 的 `zipUrl` 和 `changelog` 保持 Gitee 地址，供国内设备使用。
+- **GitHub**: project home, documentation and main releases.
+- **Gitee**: the download mirror for mainland China; release packages are synced at the same version as GitHub.
+- **In-module updates**: the `zipUrl` and `changelog` in `update.json` keep Gitee addresses, for devices in mainland China.
 
-日常设备更新优先使用 Gitee；核对主发布记录或需要查看完整版本说明时，可查看 GitHub Release。发布时应使用同一 ZIP，并比对两个平台的 SHA-256。
+Everyday device updates should use Gitee first; check the GitHub release when you need to confirm the main release record or read the full release notes. Publishing should use the same ZIP, with the SHA-256 compared across both platforms.
 
-## 安装前检查
+## Checks before installing
 
-开始前确认：
+Before you start, confirm:
 
-1. 设备满足当前 Release 标注的 Android 版本与架构要求。
-2. 已安装支持 Magisk 模块格式的 Root 管理器。
-3. 下载的是 XPY Keystone 的完整模块 ZIP，而不是源码归档或网页压缩包。
-4. 已阅读对应版本的更新说明；升级前先按[备份与恢复](./backup)指南保存需要保留的数据。
-5. 设备、ROM、内核和 Root 方案存在差异，功能状态与认证结果可能不同。
+1. The device meets the Android version and architecture requirements in the current release notes.
+2. A root manager that supports the Magisk module format is installed.
+3. What you downloaded is the complete XPY Keystone module ZIP, not a source archive or a compressed web page.
+4. You have read the release notes for that version; before upgrading, save whatever you want to keep by following the [backup and restore](./backup) guide.
+5. Devices, ROMs, kernels and root solutions differ, so feature state and attestation results may differ too.
 
-## 全新安装
+## Fresh install
 
-1. 从 [Gitee 国内下载镜像](https://gitee.com/ydybxpy/xpy-keystone/releases/latest)下载对应版本 ZIP；也可在 [GitHub Releases](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest)查看主发布。
-2. 在 KernelSU / Magisk 管理器中选择“从存储安装”或对应的本地模块安装入口。
-3. 选中下载的 ZIP，等待安装日志结束；确认管理器报告安装完成。
-4. 按管理器提示重启设备。
-5. 打开模块 WebUI，完成[首次启动检查](./first-run)。
+1. Download the matching version ZIP from the [Gitee download mirror](https://gitee.com/ydybxpy/xpy-keystone/releases/latest); the [GitHub releases](https://github.com/YDYBXPY-x/xpy-keystone/releases/latest) page shows the main release.
+2. In KernelSU / Magisk, choose "Install from storage" or the equivalent local module install entry.
+3. Select the downloaded ZIP and wait for the install log to finish; confirm the manager reports success.
+4. Reboot the device when the manager asks.
+5. Open the module WebUI and work through the [first-run checks](./first-run).
 
-## 更新已有安装
+## Updating an existing install
 
-### 管理器显示更新入口
+### The manager shows an update entry
 
-由管理器读取模块更新清单并显示可用更新时，按管理器流程执行。模块更新清单继续从 Gitee 获取安装包。
+If the manager reads the module update manifest and offers an update, follow the manager's flow. The module update manifest keeps fetching the package from Gitee.
 
-### 管理器没有显示更新入口
+### The manager shows no update entry
 
-1. 确认当前版本低于目标版本，并查看新版本 Release 说明。
-2. 从 Gitee Releases 下载目标版本 ZIP；必要时从 GitHub 主 Release 核对版本与哈希。
-3. 通过模块管理器安装本地 ZIP。
-4. 安装完成后按提示重启，再检查 WebUI 中的模块版本和状态。
+1. Confirm your current version is older than the target version and read the new release notes.
+2. Download the target version ZIP from Gitee releases; check the version and hash against the main GitHub release if you need to.
+3. Install the local ZIP through the module manager.
+4. Reboot when prompted, then check the module version and status in the WebUI.
 
-不要把 GitHub/Gitee 网页的“Source code”归档当作模块安装包。
+Never treat the "Source code" archive on the GitHub/Gitee web page as a module package.
 
 ## `No content provider: content://...`
 
-这通常表示文件管理器向模块管理器传递了临时 `content://` 地址。将 ZIP 保存到设备本地存储，再从模块管理器的“从存储安装”入口直接选择该 ZIP。
+This usually means the file manager handed the module manager a temporary `content://` address. Save the ZIP to local storage on the device, then pick that ZIP directly from the manager's "Install from storage" entry.
 
-## 下载文件核对
+## Checking the downloaded file
 
-1. 确认文件来自 Release 的模块 ZIP 附件，不是源码归档。
-2. 确认文件名、Release 标签与目标版本一致。
-3. 如果 Release 附带 `.sha256`，使用可信的本机校验工具计算 ZIP 哈希并比较。
-4. 下载中断、文件大小异常或哈希不匹配时，重新下载后再安装。
+1. Confirm the file is the module ZIP attached to a release, not a source archive.
+2. Confirm the file name, release tag and target version agree.
+3. If the release ships a `.sha256`, compute the ZIP's hash with a trustworthy local tool and compare.
+4. If the download was interrupted, the file size looks wrong or the hash does not match, download it again before installing.
 
-不要依据网页显示的文件名推断文件内容；以附件和校验值为准。
+Do not infer what a file is from the name the web page shows; trust the attachment and the checksum.
 
-## 安装后检查
+## Checks after installing
 
-依次确认：
+Confirm in order:
 
-1. 模块管理器显示模块已安装并启用。
-2. 已按管理器提示完成重启。
-3. WebUI 能打开，首页显示目标模块版本。
-4. 首次初始化/后台同步状态已经结束。
-5. 证书或云端状态有明确结果；不要把短暂空字段当成安装失败。
+1. The module manager shows the module installed and enabled.
+2. You have rebooted as the manager asked.
+3. The WebUI opens and the home page shows the target module version.
+4. The first initialisation or background sync has finished.
+5. Certificate or cloud status has a definite result; do not read a briefly empty field as an install failure.
 
-若某一步不符合预期，记录具体步骤和显示内容，再看[首次启动检查](./first-run)。
+If a step does not look right, note the exact step and what it showed, then see the [first-run checks](./first-run).
 
-## 常见安装失败表现
+## Common install failures
 
-### 管理器报告 ZIP 解析或格式错误
+### The manager reports a ZIP parse or format error
 
-重新检查下载来源和完整性，确认选中的是模块 Release 附件。重新下载并核对哈希（若提供），不要把网页源码归档改名成模块 ZIP。
+Check the download source and integrity again and confirm you selected the module release asset. Download again and compare the hash (if one is provided); never rename a web source archive into a module ZIP.
 
-### 管理器显示安装完成，但模块条目未出现
+### The manager says install completed but no module entry appears
 
-确认管理器是否支持该模块格式、安装日志最终状态，以及模块列表是否刷新；按管理器流程重启后再检查。反馈时提供管理器名称和安装日志末尾错误。
+Check whether the manager supports this module format, what the final install log line says, and whether the module list has refreshed; reboot as the manager requires and check again. When reporting, include the manager name and the last error in the install log.
 
-### WebUI 能打开但状态未更新
+### The WebUI opens but the status does not update
 
-先确认重启完成和首次初始化状态；记录模块版本与状态页面结果。若页面与管理器版本不同，确认是否打开了正确模块的 WebUI。
+First confirm the reboot finished and check the first-initialisation state; record the module version and the status page results. If the page version differs from the manager's, check that you opened the WebUI of the right module.
 
-## 更新后出现异常
+## Problems after an update
 
-先建立时间线：升级前版本 → 安装时间 → 是否重启 → 首个异常时间 → 当前错误。随后：
+Build a timeline first: version before upgrading → install time → whether you rebooted → when the first problem appeared → the current error. Then:
 
-1. 检查管理器中模块是否启用。
-2. 确认安装目标版本和重启状态。
-3. 导出当前诊断并保留原备份。
-4. 按具体症状进入相应专题。
-5. 需要回退时使用模块管理器和当前版本支持的备份/回滚方式；不确定恢复范围时先停止，不要删持久数据。
+1. Check that the module is enabled in the manager.
+2. Confirm the installed target version and that the reboot happened.
+3. Export the current diagnostics and keep your existing backups.
+4. Go to the topic that matches the symptom.
+5. If you need to go back, use the module manager and whatever backup or rollback the current version supports; if you are unsure what a restore covers, stop rather than deleting persistent data.

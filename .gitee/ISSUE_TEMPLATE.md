@@ -1,48 +1,48 @@
-## 提交前
+## Before you submit
 
-- [ ] 已阅读 [XPY Keystone 用户手册](https://ydybxpy-x.github.io/xpy-keystone/) 和 [故障排查索引](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/)
-- [ ] 已搜索已有 Issue，确认不是重复问题
-- [ ] 已记录模块版本、设备环境和完整错误
-- [ ] 已检查并移除账号、访问令牌、Keybox 私钥、设备序列号等敏感信息
+- [ ] I have read the [XPY Keystone user manual](https://ydybxpy-x.github.io/xpy-keystone/) and the [troubleshooting index](https://ydybxpy-x.github.io/xpy-keystone/troubleshooting/)
+- [ ] I have searched existing issues and this is not a duplicate
+- [ ] I have recorded the module version, device environment and full error
+- [ ] I have checked for and removed sensitive data such as accounts, access tokens, Keybox private keys and device serial numbers
 
-## 问题类型
+## Type of issue
 
-- [ ] Bug / 故障
-- [ ] 使用问题
-- [ ] 功能建议
+- [ ] Bug / fault
+- [ ] Usage question
+- [ ] Feature request
 
-## 环境信息
+## Environment
 
-| 项目 | 内容 |
+| Item | Value |
 | --- | --- |
-| 模块版本 |  |
-| 设备型号 |  |
-| Android 版本 |  |
-| ROM / 系统版本 |  |
-| Root 方案与版本 | KernelSU / Magisk / APatch |
-| 模块管理器版本 |  |
-| 相关应用及版本（如适用） |  |
-| 应用安装来源（如与问题相关） |  |
+| Module version |  |
+| Device model |  |
+| Android version |  |
+| ROM / system build |  |
+| Root solution and version | KernelSU / Magisk / APatch |
+| Module manager version |  |
+| Related app and version (if any) |  |
+| App install source (if relevant) |  |
 
-## 现象与预期
+## Symptoms and expectations
 
-- 发生时间：
-- 影响范围（单个应用 / 多个应用 / 模块整体）：
-- 预期结果：
-- 实际结果与完整报错：
+- When it happened:
+- How far it reaches (one app / several apps / the whole module):
+- Expected result:
+- Actual result and full error:
 
-## 复现步骤
+## Steps to reproduce
 
-1. 操作前状态：
-2. 执行的操作：
-3. 观察到的结果：
+1. State before the action:
+2. What I did:
+3. What I observed:
 
-## 已尝试检查
+## Checks already tried
 
-| 操作 | 结果 | 是否已回滚 |
+| Action | Result | Rolled back? |
 | --- | --- | --- |
 |  |  |  |
 
-## 日志与截图
+## Logs and screenshots
 
-请附脱敏后的状态截图或诊断信息。不要上传 Keybox、私钥、完整备份、账号凭据或设备序列号。
+Attach redacted status screenshots or diagnostics. Do not upload the Keybox, private keys, full backups, account credentials or device serial numbers.
